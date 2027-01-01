@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><script>window.__HUB={"platform": "web", "id": "cp-repaircar", "home": "/coded-hub/", "apps": [{"id": "cp-repaircar", "pad": null}]};</script><script src="/coded-hub/kit.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Repair your car</title>
+<style>
+  :root { --ink: #ece7de; --dim: #8f8a82; --line: rgba(255,255,255,.14); --red: #ff4d3d; --green: #7ee08a; --amber: #ffb547; --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: var(--ink); user-select: none; -webkit-user-select: none;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .hide { display: none !important; }
+
+  #load { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; background: #000; transition: opacity 1.2s; z-index: 20; }
+  body.ready #load { opacity: 0; pointer-events: none; }
+  #load .bar { width: 220px; height: 2px; background: #222; }
+  #loadbar { height: 2px; width: 0; background: #ddd; transition: width .2s; }
+  #loadtext { font-size: 11px; letter-spacing: .3em; color: #777; text-transform: uppercase; }
+
+  /* title */
+  #title { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 6vw 7vh; z-index: 5; transition: opacity .8s;
+    background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 70%); }
+  #title.gone { opacity: 0; pointer-events: none; }
+  #title h1 { margin: 0; font-size: clamp(44px, 7.4vw, 118px); font-weight: 800; letter-spacing: -.02em; line-height: .9; text-transform: uppercase; }
+  #title h1 span { display: block; color: var(--red); }
+  #title .sub { margin: 18px 0 28px; font-size: 15px; color: #c9c2b6; max-width: 520px; line-height: 1.5; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  button { padding: 13px 24px; background: rgba(0,0,0,.4); border: 1px solid #5a554e; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; border-radius: 3px; }
+  button:hover { background: rgba(255,255,255,.1); border-color: #a59e92; }
+  button.main { background: var(--red); border-color: var(--red); color: #160604; }
+  button.main:hover { background: #ff6a5c; }
+  #title .meta { margin-top: 26px; display: flex; gap: 40px; flex-wrap: wrap; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+  #title .meta b { display: block; font: 600 18px var(--mono); letter-spacing: 0; color: var(--ink); margin-top: 6px; }
+  #exploitList { display: flex; gap: 6px; margin-top: 6px; }
+  #exploitList i { font-style: normal; font: 600 12px var(--mono); letter-spacing: .05em; padding: 4px 8px; border: 1px solid #3c3833; border-radius: 3px; color: #5e5952; }
+  #exploitList i.found { color: var(--amber); border-color: #6a4f22; }
+  #controls { position: fixed; right: 4vw; bottom: 7vh; font-size: 12px; color: #b5aea3; line-height: 2.05; text-align: right; z-index: 5; transition: opacity .8s; }
+  #title.gone ~ #controls { opacity: 0; }
+  kbd { font: 600 11px var(--mono); color: var(--ink); border: 1px solid #4a4640; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; margin: 0 2px; background: rgba(0,0,0,.35); }
+
+  /* HUD */
+  .hud { position: fixed; pointer-events: none; opacity: 0; transition: opacity .6s; text-shadow: 0 1px 8px rgba(0,0,0,.9); z-index: 3; }
+  body.playing .hud { opacity: 1; }
+  #timer { top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+  #clock { font: 600 40px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  #clock.idle { color: #9a948b; }
+  #cat { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); margin-top: 2px; }
+  #cat.any { color: var(--amber); }
+  #splits { top: 20px; right: 22px; width: 250px; font: 13px var(--mono); }
+  #splits .row { display: flex; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(0,0,0,.28); }
+  #splits .row.cur { background: rgba(255,255,255,.1); }
+  #splits .row span:first-child { font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 12px; letter-spacing: .04em; color: #cfc8bc; }
+  #splits .d { width: 64px; text-align: right; }
+  #splits .d.ahead { color: var(--green); } #splits .d.behind { color: var(--red); }
+  #splits .tm { width: 76px; text-align: right; color: #ddd6ca; }
+  #systems { top: 22px; left: 22px; font-size: 12px; }
+  #systems .h { font-size: 10px; letter-spacing: .3em; color: var(--dim); margin-bottom: 8px; }
+  #systems .s { display: flex; align-items: center; gap: 9px; padding: 3px 0; }
+  #systems .s i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+  #systems .s.fixed i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  #systems .s.lost i { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: blink .8s infinite; }
+  #systems .s em { font-style: normal; color: var(--dim); font-size: 11px; }
+  @keyframes blink { 50% { opacity: .2; } }
+  #dash { left: 26px; bottom: 22px; display: flex; align-items: flex-end; gap: 22px; }
+  #spd { font: 700 64px var(--mono); line-height: .9; font-variant-numeric: tabular-nums; }
+  #spd small { font: 600 11px -apple-system, sans-serif; letter-spacing: .2em; color: var(--dim); margin-left: 6px; }
+  .gauge { width: 150px; font-size: 10px; letter-spacing: .22em; color: var(--dim); margin-bottom: 6px; }
+  .gauge .track { height: 5px; background: rgba(255,255,255,.12); margin-top: 5px; position: relative; overflow: hidden; border-radius: 2px; }
+  .gauge .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+  #rpmFill.red { background: var(--red); } #tempFill { background: #6fb6ff; } #tempFill.hot { background: var(--amber); } #tempFill.boil { background: var(--red); }
+  #gear { font: 700 28px var(--mono); margin-bottom: 4px; }
+  #engine { font-size: 11px; letter-spacing: .2em; margin-top: 6px; color: var(--red); min-height: 14px; }
+  #radio { left: 50%; bottom: 22px; transform: translateX(-50%); font: 13px var(--mono); color: #c6bfb2; text-align: center; padding: 6px 14px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); border-radius: 3px; }
+  #radio b { color: #ffd59a; font-weight: 600; } #radio.glitch b { color: #b9f; text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
+  #altm { right: 26px; bottom: 26px; text-align: right; font-size: 10px; letter-spacing: .22em; color: var(--dim); }
+  #altm b { display: block; font: 600 22px var(--mono); color: var(--ink); letter-spacing: 0; }
+  #hint { left: 50%; bottom: 72px; transform: translateX(-50%); font-size: 14px; letter-spacing: .06em; color: #f1e9dc; text-align: center; white-space: nowrap; }
+  #toasts { top: 26%; left: 50%; transform: translateX(-50%); text-align: center; width: 90vw; }
+  .toast { font-size: 26px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; animation: toast 3.4s forwards; margin-bottom: 6px; }
+  .toast small { display: block; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: none; color: #d4ccbf; margin-top: 4px; }
+  .toast.good { color: var(--green); } .toast.bad { color: var(--red); } .toast.exploit { color: var(--amber); } .toast.info { color: var(--ink); font-size: 18px; font-weight: 600; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(10px) scale(.96); } 8% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+  #saved { top: 76px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .35em; color: #a8a196; opacity: 0 !important; }
+  #saved.show { animation: flash 2s; }
+  @keyframes flash { 15%, 70% { opacity: 1; } }
+  #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+  #flash { position: fixed; inset: 0; pointer-events: none; z-index: 2; background: #fff; opacity: 0; }
+
+  /* overlays */
+  .panel { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 8; background: rgba(4,4,4,.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .panel h2 { margin: 0 0 6px; font-size: 54px; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; }
+  .panel p { color: #c9c2b6; margin: 0 0 24px; }
+  .panel .btns { justify-content: center; }
+  #finish h2 { color: var(--green); font-size: 72px; }
+  #finTime { font: 700 54px var(--mono); margin: 4px 0 4px; }
+  #finCat { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+  #finStats { display: flex; gap: 30px; justify-content: center; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; margin-bottom: 26px; }
+  #finStats b { display: block; font: 600 22px var(--mono); color: var(--ink); letter-spacing: 0; margin-top: 4px; }
+  #finPB { color: var(--amber); font-weight: 700; letter-spacing: .2em; font-size: 14px; min-height: 20px; margin-bottom: 14px; }
+  #hold { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 13px; letter-spacing: .25em; z-index: 9; color: var(--red); }
+</style>
+<script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette"></div><div id="flash"></div>
+
+<div id="load"><div id="loadtext">loading the mountain</div><div class="bar"><div id="loadbar"></div></div></div>
+
+<div id="title" class="hide">
+  <h1>Repair <span>your car</span></h1>
+  <div class="sub">You are a car. You are broken. The only mechanic is at the top of the mountain, and every bad landing knocks a part back off.</div>
+  <div class="btns">
+    <button class="main" id="bNew">New run</button>
+    <button id="bCont" class="hide">Continue</button>
+  </div>
+  <div class="meta">
+    <div>Glitchless PB<b id="pbG">—</b></div>
+    <div>Any% PB<b id="pbA">—</b></div>
+    <div>Exploits<div id="exploitList"></div></div>
+  </div>
+</div>
+<div id="controls" class="hide">
+  <kbd>W</kbd><kbd>↑</kbd> gas &nbsp; <kbd>S</kbd><kbd>↓</kbd> brake / reverse<br>
+  <kbd>A</kbd><kbd>D</kbd> steer &nbsp; <kbd>Space</kbd> handbrake<br>
+  <kbd>E</kbd> ignition &nbsp; <kbd>H</kbd> horn &nbsp; <kbd>J</kbd> jack<br>
+  <kbd>,</kbd><kbd>.</kbd> tune radio &nbsp; <kbd>M</kbd> radio on/off<br>
+  <kbd>C</kbd> camera &nbsp; <kbd>R</kbd> flip back over (+5 s)<br>
+  <kbd>U</kbd> undo the last 5 seconds (when you're stuck)<br>
+  <kbd>T</kbd> back to last checkpoint (refits your parts)<br>
+  <kbd>P</kbd> pause &nbsp; hold <kbd>⌫</kbd> restart run
+</div>
+
+<div class="hud" id="timer"><div id="clock" class="idle">0:00.000</div><div id="cat">glitchless</div></div>
+<div class="hud" id="splits"></div>
+<div class="hud" id="systems"><div class="h">SYSTEMS</div><div id="sysList"></div></div>
+<div class="hud" id="dash">
+  <div><div id="spd">0<small>KM/H</small></div></div>
+  <div>
+    <div id="gear">N</div>
+    <div class="gauge">RPM<div class="track"><div class="fill" id="rpmFill"></div></div></div>
+    <div class="gauge">TEMP<div class="track"><div class="fill" id="tempFill"></div></div></div>
+    <div id="engine"></div>
+  </div>
+</div>
+<div class="hud" id="radio"></div>
+<div class="hud" id="altm">ALTITUDE<b id="alt">0 m</b><span id="altBest"></span></div>
+<div class="hud" id="hint"></div>
+<div class="hud" id="toasts"></div>
+<div class="hud" id="saved">SAVED</div>
+
+<div class="panel hide" id="pause">
+  <h2>Paused</h2><p>The mountain will wait. It's not going anywhere. Neither are you.</p>
+  <div class="btns"><button class="main" id="bResume">Resume</button><button id="bRestart">Restart run</button><button id="bTitle">Title</button></div>
+</div>
+<div class="panel hide" id="finish">
+  <h2>Repaired.</h2>
+  <div id="finTime">0:00.000</div>
+  <div id="finCat">glitchless</div>
+  <div id="finPB"></div>
+  <div id="finStats"></div>
+  <div class="btns"><button class="main" id="bAgain">Run it again</button><button id="bFinTitle">Title</button></div>
+</div>
+<div id="hold" class="hide">RESTARTING…</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

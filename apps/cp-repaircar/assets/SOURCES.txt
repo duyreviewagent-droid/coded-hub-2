@@ -1,0 +1,5 @@
+Car: "Ferrari 458 Italia" model by vicent091036 (Sketchfab), CC-BY 4.0, as shipped in the three.js examples
+  (examples/models/gltf/ferrari.glb, decompressed from Draco to car.glb). Contact shadow ferrari_ao.png from the same example.
+Textures, props and sky: Poly Haven (polyhaven.com), CC0. test/fetch_assets.py lists every asset.
+Physics: Rapier (rapier.rs), Apache-2.0. Rendering: three.js r170, MIT.
+All sound and music is synthesised in js/audio.js.

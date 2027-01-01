@@ -1,0 +1,3 @@
+human.glb: three.js example avatar (readyplayer.me).
+motion.glb: three.js Xbot (Mixamo) clips.
+human-base-animations.glb: Mesh2Motion / Quaternius animation library, CC0.

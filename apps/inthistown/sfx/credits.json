@@ -1,0 +1,1042 @@
+[
+{
+"title": "Objects, surfaces and skies",
+"author": "Poly Haven",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://polyhaven.com"
+},
+{
+"title": "Real people and moves (Rocketbox)",
+"author": "Microsoft",
+"license": "MIT",
+"licenseUrl": "https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md",
+"source": "https://github.com/microsoft/Microsoft-Rocketbox"
+},
+{
+"title": "Recorded body moves",
+"author": "Carnegie Mellon University Graphics Lab (funded by NSF EIA-0196217)",
+"license": "Free to use",
+"licenseUrl": "http://mocap.cs.cmu.edu/",
+"source": "http://mocap.cs.cmu.edu/"
+},
+{
+"title": "360 degree photo places",
+"author": "Poly Haven",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://polyhaven.com/hdris"
+},
+{
+"title": "all-MiniLM-L6-v2 (understands sentences)",
+"author": "sentence-transformers",
+"license": "Apache-2.0",
+"licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+"source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+},
+{
+"title": "Car Concept",
+"author": "Eric Chadwick, Darmstadt Graphics Group GmbH",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept"
+},
+{
+"title": "Barramundi Fish",
+"author": "Microsoft",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish"
+},
+{
+"title": "Moon map",
+"author": "NASA's Scientific Visualization Studio",
+"license": "Public domain",
+"licenseUrl": "",
+"source": "https://svs.gsfc.nasa.gov/4720"
+},
+{
+"file": "sfx/whoosh.m4a",
+"title": "R26-27-Sword Whooshes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Weapons_Swords",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/whoosh2.m4a",
+"title": "R26-28-Sword Whooshes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Weapons_Swords",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/whoosh3.m4a",
+"title": "R26-28-Sword Whooshes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Weapons_Swords",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boom.m4a",
+"title": "R09-48-Huge Explosion with Wood and Sand Debris",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Explosions",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boom2.m4a",
+"title": "R09-53-Huge Explosion",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Explosions",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boom3.m4a",
+"title": "EXPLReal_Explosion; good",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_EXPLOSIONS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/dundun.m4a",
+"title": "Der Kleber Sting",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Der%20Kleber%20Sting.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "sfx/pop.m4a",
+"title": "FOODMisc_Cork out of a champagne bottle",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_FOOD_DRINK",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/pop2.m4a",
+"title": "TOONPop_Comedy cartoon cork pop",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_CARTOON",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/pop3.m4a",
+"title": "R30-41-Pull Corks Out of Bottle",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Foley_Props_5",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/ding.m4a",
+"title": "R04-40-Department Store Chimes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/ding2.m4a",
+"title": "R04-40-Department Store Chimes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/tada.m4a",
+"title": "Jubilant Fanfare.mp3",
+"author": "United States Navy Band",
+"source": "https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/tada2.m4a",
+"title": "Ceremonial Fanfare - Concert Band - United States Air Force Heritage of America Band.mp3",
+"author": "United States Air Force Heritage of America Band",
+"source": "https://commons.wikimedia.org/wiki/File:Ceremonial_Fanfare_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/cash.m4a",
+"title": "WWS CashregisteratWolkoffHouseMuseum.ogg",
+"author": "Work With Sounds / Werstas",
+"source": "https://commons.wikimedia.org/wiki/File:WWS_CashregisteratWolkoffHouseMuseum.ogg",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+},
+{
+"file": "sfx/cash2.m4a",
+"title": "WWS CashregisteratWolkoffHouseMuseum.ogg",
+"author": "Work With Sounds / Werstas",
+"source": "https://commons.wikimedia.org/wiki/File:WWS_CashregisteratWolkoffHouseMuseum.ogg",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+},
+{
+"file": "sfx/grow.m4a",
+"title": "R21-51-Slide Whistle",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/shrink.m4a",
+"title": "R21-51-Slide Whistle",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/shrink2.m4a",
+"title": "R21-51-Slide Whistle",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/poof.m4a",
+"title": "AIRBrst_Carbon dioxide fire extinguisher; long blast",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_AIR",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/poof2.m4a",
+"title": "WHSH-FIREWORKS_Fireworks launching swooshes",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_SWOOSHES",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/magic.m4a",
+"title": "Bristol Chimes.ogg",
+"author": "BristolStories (freesound.org), via Wikimedia Commons",
+"source": "https://commons.wikimedia.org/wiki/File:Bristol_Chimes.ogg",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+},
+{
+"file": "sfx/magic2.m4a",
+"title": "Windchimes.ogg",
+"author": "Esc861",
+"source": "https://commons.wikimedia.org/wiki/File:Windchimes.ogg",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/boing.m4a",
+"title": "TOONBoing_Large spring snaps with a twang",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_CARTOON",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boing2.m4a",
+"title": "TOONBoing_Large spring snaps with a twang",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_CARTOON",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boing3.m4a",
+"title": "G39-03-Cartoon Boings",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_39_Miscellaneous",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/thud.m4a",
+"title": "G24-06-Body Fall on Wooden Floor",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_24_Body_Falls",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/thud2.m4a",
+"title": "G24-10-Hard Fall on Wood",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_24_Body_Falls",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/thud3.m4a",
+"title": "G24-11-Single Body Fall on Wood",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_24_Body_Falls",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/punch.m4a",
+"title": "FGHTImpt_Fist crack; face punch",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_FIGHT",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/punch2.m4a",
+"title": "R19-27-Big Fight Punches",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Fights",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/punch3.m4a",
+"title": "R15-03-Boxing Punches",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Fights",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/glass.m4a",
+"title": "GLASCrsh_Small glass breaks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_GLASS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/glass2.m4a",
+"title": "R28-11-Glass Windows Break",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Crashes",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/glass3.m4a",
+"title": "GLASCrsh_Small glass breaks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_GLASS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/door2.m4a",
+"title": "DOORWood_Large wooden door opens with extreme creak;",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_DOORS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/doorshut.m4a",
+"title": "R09-01-Metal Door Slam",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/doorshut2.m4a",
+"title": "G31-05-Wooden Door Slam",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_31_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/doorshut3.m4a",
+"title": "G31-02-Wooden Door Open and Slam",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_31_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/knock.m4a",
+"title": "R09-26-Various Knocks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/knock2.m4a",
+"title": "R09-26-Various Knocks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/siren.m4a",
+"title": "VEHSirn_Old mechanical police siren",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_VEHICLES",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/siren2.m4a",
+"title": "R18-43-Siren Recorded in Studio",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Sirens",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/rain.m4a",
+"title": "R23-34-Raining on Ground",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Nature_Rain",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/rain2.m4a",
+"title": "R23-32-Rain Downpour",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Nature_Rain",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/thunder.m4a",
+"title": "THUN_Thunderclap; strong but dull; could be explo",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_WEATHER",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/thunder2.m4a",
+"title": "G46-10-Thunderclap and Roll",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_46_Thunderstorm_Rain",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/heartbeat.m4a",
+"title": "HMNHart_Human heartbeat",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_HUMAN",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/scream.m4a",
+"title": "VOXScrm_Woman screams",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_VOICES",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/scream2.m4a",
+"title": "VOXScrm_Woman screams in dismay",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_VOICES",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/laugh.m4a",
+"title": "R15-32-Man Laughing Heartily",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Men_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/laugh2.m4a",
+"title": "R15-87-Young Woman Laughing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Women",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/laugh3.m4a",
+"title": "R16-05-Children Laughing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Children",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/gasp.m4a",
+"title": "R27-20-Small Crowd Gasps",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Crowds_Indoor_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/gasp2.m4a",
+"title": "R27-20-Small Crowd Gasps",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Crowds_Indoor_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/creep.m4a",
+"title": "WINDTonl_Spooky singing ghost wind",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_WIND",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/creep2.m4a",
+"title": "R21-46-Strumming Piano Strings",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Music",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/huss.m4a",
+"title": "R15-42-Man Sighing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Men_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/huss2.m4a",
+"title": "R15-52-Man Breathing In and Out",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Men_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/huss3.m4a",
+"title": "R15-30-Man Breathing Heavily",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Men_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/dribble.m4a",
+"title": "SPRTCourt_Basketball being dropped no cement",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_SPORTS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/run.m4a",
+"title": "R10-40-Muffled Running or Jogging",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Footsteps_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/run2.m4a",
+"title": "R10-33-Running By on Tile or Wooden Floor",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Footsteps_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/walk.m4a",
+"title": "R27-45-Footsteps on Hard Surface",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Footsteps_4",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/walk2.m4a",
+"title": "R10-05-Footsteps on Hard Tile Floor",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Footsteps_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/burp.m4a",
+"title": "Burp.ogg",
+"author": "ezwa",
+"source": "https://commons.wikimedia.org/wiki/File:Burp.ogg",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/fart.m4a",
+"title": "R15-37-Fart Noises",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Mixed",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/fart2.m4a",
+"title": "R15-37-Fart Noises",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Mixed",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/fart3.m4a",
+"title": "R15-37-Fart Noises",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Mixed",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/sneeze.m4a",
+"title": "Sneezing 0.ogg",
+"author": "ezwa",
+"source": "https://commons.wikimedia.org/wiki/File:Sneezing_0.ogg",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/sneeze2.m4a",
+"title": "Sneezing 0.ogg",
+"author": "ezwa",
+"source": "https://commons.wikimedia.org/wiki/File:Sneezing_0.ogg",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/ring.m4a",
+"title": "R20-21-Telephone Rings - Metal Bell",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Communications",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/ring2.m4a",
+"title": "R04-27-One Single Telephone Ring",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Communications",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/clock.m4a",
+"title": "R20-16-Mechanical Clock Tick-Tocks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Machines_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/clock2.m4a",
+"title": "R28-23-Clock Ticking",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Machines_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/bark.m4a",
+"title": "R01-52-Large Dog Barking",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Animals_Dogs",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/bark2.m4a",
+"title": "R01-62-Single Dog Barks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Animals_Dogs",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/bark3.m4a",
+"title": "R29-52-Small Dog Barks",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Animals_Dogs",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/meow.m4a",
+"title": "G12-36-Cat Meows",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_12_Animals",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/meow2.m4a",
+"title": "G12-36-Cat Meows",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_12_Animals",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/snore.m4a",
+"title": "R15-51-Man Sleeping Noisily",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Men_1",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/munch.m4a",
+"title": "R15-28-Chewing Sounds",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Mixed",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/cry.m4a",
+"title": "R15-43-Woman Sobbing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Women",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/cry2.m4a",
+"title": "R15-43-Woman Sobbing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Women",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/wind.m4a",
+"title": "R22-12-Eerie Whistling Wind",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Nature_Wind",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/wind2.m4a",
+"title": "R22-14-Classic Whistling Wind",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Nature_Wind",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/crowd.m4a",
+"title": "R02-03-Small Crowd Cheering",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Crowds_Indoor_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/crowd2.m4a",
+"title": "R07-40-Whoops, Whistles, Laughter",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Crowds_Indoor_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/carpass.m4a",
+"title": "R03-50-Auto Drive By",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Cars_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/carpass2.m4a",
+"title": "G13-25-Car Fast Drive By",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_13_13.1_Cars",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/splash.m4a",
+"title": "R23-45-Jumping Into Water",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Water_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/splash2.m4a",
+"title": "R23-45-Jumping Into Water",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Water_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/splash3.m4a",
+"title": "R23-38-Oar Splash",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Water_2",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/switch.m4a",
+"title": "MECHSwtch_Footsteps; turning off several light switches",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_MECHANICAL",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/switch2.m4a",
+"title": "MECHSwtch_Footsteps; turning off several light switches",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_MECHANICAL",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/switch3.m4a",
+"title": "MECHSwtch_Footsteps; turning off several light switches",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_MECHANICAL",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/breath.m4a",
+"title": "R15-54-Woman Out of Breath",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Women",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/breath2.m4a",
+"title": "R15-47-Heavy Breathing",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Red Library)",
+"source": "https://archive.org/details/Red_Library_Voices_Mixed",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/door.m4a",
+"title": "G31-05-Wooden Door Slam + DOORWood_Large wooden door opens slowly with extreme (handle, then creak)",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (Gold Library)",
+"source": "https://archive.org/details/GOLD_TAPE_31_Doors",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boomlow.m4a",
+"title": "EXPLReal_Single heavy explosions 1 (pitched down)",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_EXPLOSIONS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/boomlow2.m4a",
+"title": "EXPLReal_Heavy explosion with reverberation (pitched down)",
+"author": "USC Cinema sound effects collection, provided by Craig Smith (SSE Library)",
+"source": "https://archive.org/details/SSE_Library_EXPLOSIONS",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "sfx/scratch.m4a",
+"title": "All Alone Waltz (Irving Berlin), Victor record, recorded 1924-09-12 (moved back and forth by hand-scratch speed curve)",
+"author": "Paul Whiteman Orchestra",
+"source": "https://archive.org/details/loc-jukebox-71232-all-alone-waltz",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "sfx/scratch2.m4a",
+"title": "All Alone Waltz (Irving Berlin), Victor record, recorded 1924-09-12 (moved back and forth by hand-scratch speed curve)",
+"author": "Paul Whiteman Orchestra",
+"source": "https://archive.org/details/loc-jukebox-71232-all-alone-waltz",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "music/backrooms1.m4a",
+"title": "John Bartmann - abandoned-subway-master.ogg",
+"author": "John Bartmann",
+"source": "https://commons.wikimedia.org/wiki/File:John_Bartmann_-_abandoned-subway-master.ogg",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+},
+{
+"file": "music/backrooms2.m4a",
+"title": "Ossuary 6 - Air",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/piano1.m4a",
+"title": "Chopin: Prelude in E minor, Op. 28 No. 4",
+"author": "Ivan Ilić (piano)",
+"source": "https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_Prelude_Opus_28_n.4.ogg",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+},
+{
+"file": "music/piano2.m4a",
+"title": "Gymnopédie No. 1 (Erik Satie)",
+"author": "Rafi Simcha (piano)",
+"source": "https://archive.org/details/ThreeGnossiennesErikSatie",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+},
+{
+"file": "music/goofy1.m4a",
+"title": "Sneaky Snitch",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/goofy2.m4a",
+"title": "Fluffing a Duck",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/phonk2.m4a",
+"title": "Lewis and Dekalb",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lewis%20and%20Dekalb.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/suspense1.m4a",
+"title": "Redletter",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Redletter.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/suspense2.m4a",
+"title": "This House",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/This%20House.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/happy1.m4a",
+"title": "Red Hair, Blue Sky",
+"author": "Monplaisir",
+"source": "https://archive.org/details/Monplaisir-RelaxingUkulele",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "music/happy2.m4a",
+"title": "Carpe Diem",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carpe%20Diem.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/epic1.m4a",
+"title": "Grieg: In the Hall of the Mountain King (Musopen)",
+"author": "Grieg, Edvard; Musopen Symphony Orchestra",
+"source": "https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "music/epic2.m4a",
+"title": "Clenched Teeth",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clenched%20Teeth.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/indie1.m4a",
+"title": "Dancing in the street (LOFI AMBIENT SONGS !)",
+"author": "Loyalty Freak Music",
+"source": "https://archive.org/details/loyalty-freak-music-lofi-ambient-songs",
+"license": "CC0 1.0",
+"licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+},
+{
+"file": "music/dreamcore1.m4a",
+"title": "Gone Beyond",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gone%20Beyond.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/dreamcore2.m4a",
+"title": "Dreams Become Real",
+"author": "Kevin MacLeod (incompetech.com)",
+"source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreams%20Become%20Real.mp3",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/lofi1.m4a",
+"title": "Squeaky Computer Chair",
+"author": "Purrple Cat (purrplecat.com)",
+"source": "https://archive.org/details/purrplecat-now-or-never",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/lofi2.m4a",
+"title": "Remembering Something I Forgot",
+"author": "Purrple Cat (purrplecat.com)",
+"source": "https://archive.org/details/purrplecat-now-or-never",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+},
+{
+"file": "music/ballroom1.m4a",
+"title": "All Alone Waltz (Irving Berlin), Victor record, recorded 1924-09-12",
+"author": "Paul Whiteman Orchestra",
+"source": "https://archive.org/details/loc-jukebox-71232-all-alone-waltz",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+},
+{
+"file": "music/ballroom2.m4a",
+"title": "The First Waltz, Columbia record, recorded 1923-05-16",
+"author": "Columbia Dance Orchestra",
+"source": "https://archive.org/details/loc-jukebox-817334-the-first-waltz",
+"license": "Public domain",
+"licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+}
+]

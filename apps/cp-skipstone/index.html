@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><script>window.__HUB={"platform": "web", "id": "cp-skipstone", "home": "/coded-hub/", "apps": [{"id": "cp-skipstone", "pad": null}]};</script><script src="/coded-hub/kit.js"></script><meta charset="utf-8"><title>SKIPSTONE</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:-apple-system,Helvetica,sans-serif}canvas{display:block}
+#hud{position:fixed;top:14px;left:18px;color:#fff;text-shadow:0 1px 4px #000;font-size:18px;pointer-events:none}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;text-align:center}
+#msg h1{font-size:64px;letter-spacing:8px;margin:0;font-weight:300}#saved{position:fixed;right:18px;top:14px;color:#fff;opacity:0;transition:opacity .4s}</style></head><body>
+<canvas id="c"></canvas><div id="hud"></div><div id="saved">SAVED</div>
+<div id="msg"><h1>SKIPSTONE</h1><p>Move the mouse up/down to set the throw angle (low is best).<br>Hold the mouse button to wind up, then let go to throw.</p><p>Click to begin</p></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H,HZ;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;HZ=H*0.42}addEventListener('resize',rs);rs();
+const F=()=>H*0.9,CAM=1.6;
+let best=+(localStorage.getItem('skip_best')||0),bestD=+(localStorage.getItem('skip_bestd')||0),throws=+(localStorage.getItem('skip_n')||0);
+function save(){try{localStorage.setItem('skip_best',best);localStorage.setItem('skip_bestd',bestD);localStorage.setItem('skip_n',throws);}catch(e){}const s=document.getElementById('saved');s.style.opacity=1;setTimeout(()=>s.style.opacity=0,900)}
+setInterval(save,30000);
+// ---------- audio ----------
+let A,master,noiseBuf;
+function initAudio(){if(A)return;A=new AudioContext();master=A.createGain();master.gain.value=.8;
+ const comp=A.createDynamicsCompressor();master.connect(comp);comp.connect(A.destination);
+ noiseBuf=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=noiseBuf.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=b*.97+(Math.random()*2-1)*.03;d[i]=b*6+(Math.random()*2-1)*.05}
+ // lake ambience: lapping water
+ const n=A.createBufferSource();n.buffer=noiseBuf;n.loop=true;const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;
+ const ag=A.createGain();ag.gain.value=.12;const lfo=A.createOscillator();lfo.frequency.value=.25;const lg=A.createGain();lg.gain.value=.07;lfo.connect(lg);lg.connect(ag.gain);
+ n.connect(lp);lp.connect(ag);ag.connect(master);n.start();lfo.start();
+ music();setInterval(()=>{if(Math.random()<.5)bird()},4000);}
+function noise(t,dur,f,q,vol,type='bandpass',f2){const s=A.createBufferSource();s.buffer=noiseBuf;const fl=A.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;
+ const gg=A.createGain();gg.gain.setValueAtTime(vol,t);gg.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(gg);gg.connect(master);s.start(t,Math.random());s.stop(t+dur)}
+function tone(t,f,dur,vol,type='sine',f2,dest=master){const o=A.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ const gg=A.createGain();gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(vol,t+.005);gg.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gg);gg.connect(dest);o.start(t);o.stop(t+dur+.05)}
+function sfxThrow(p){const t=A.currentTime;noise(t,.35,400,1.5,.5*p+.1,'bandpass',2500)}
+function sfxSkip(dist){const t=A.currentTime,v=Math.max(.08,1-dist/120);tone(t,1400+Math.random()*400,.12,.35*v,'sine',600);noise(t,.18,3000,1,.35*v,'highpass');tone(t+.02,320,.15,.2*v,'sine',150)}
+function sfxSink(dist){const t=A.currentTime,v=Math.max(.1,1-dist/120);tone(t,180,.35,.6*v,'sine',60);noise(t,.5,900,.8,.5*v,'lowpass',200);tone(t+.08,700,.2,.15*v,'sine',300)}
+function bird(){const t=A.currentTime;const f=2500+Math.random()*1500;for(let i=0;i<2+Math.random()*3;i++)tone(t+i*.13,f,.09,.04,'sine',f*1.4)}
+function music(){// slow pad + pluck, D major-ish dusk
+ const rev=A.createConvolver();const ir=A.createBuffer(2,A.sampleRate*3,A.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}rev.buffer=ir;
+ const mg=A.createGain();mg.gain.value=.22;const wet=A.createGain();wet.gain.value=.6;mg.connect(master);mg.connect(rev);rev.connect(wet);wet.connect(master);
+ const chords=[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,61]];const m=n=>440*Math.pow(2,(n-69)/12);let bar=0;
+ function play(){const t=A.currentTime+.05,ch=chords[bar%4];
+  ch.forEach(n=>{['sine','triangle'].forEach((ty,k)=>{const o=A.createOscillator();o.type=ty;o.frequency.value=m(n)*(k?1.003:1);const gg=A.createGain();gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(.05,t+1.5);gg.gain.linearRampToValueAtTime(0,t+6.2);o.connect(gg);gg.connect(mg);o.start(t);o.stop(t+6.3)})});
+  const arp=[ch[0]+12,ch[1]+12,ch[2]+12,ch[3]+12,ch[2]+12,ch[1]+12];for(let i=0;i<8;i++)if(Math.random()<.7)tone(t+i*.75,m(arp[i%6]+12),1.4,.09,'triangle',null,mg);
+  bar++;setTimeout(play,6000)}play()}
+// ---------- world ----------
+let mx=W/2,my=H*.6,down=false,charge=0,cdir=1,started=false;
+let stone=null,ripples=[],splashes=[],skips=0,last='',camZ=0;
+const hills=[];for(let i=0;i<3;i++){const pts=[];let y=0;for(let x=0;x<=60;x++){y+=(Math.random()-.5)*(8-i*2);pts.push(y)}hills.push(pts)}
+const stars=[...Array(80)].map(()=>[Math.random(),Math.random()*.35,Math.random()]);
+function proj(z,h,x=0){const zz=Math.max(.3,z-camZ),f=F();return{x:W/2+x*f/zz,y:HZ+(CAM-h)*f/zz,s:f/zz}}
+function angle(){return Math.max(2,Math.min(40,(H-my)/H*60-5))}
+c.onmousemove=e=>{mx=e.clientX;my=e.clientY};
+c.onmousedown=()=>{initAudio();if(!started){started=true;document.getElementById('msg').style.display='none';return}if(!stone||stone.done){down=true;charge=0;cdir=1}};
+c.onmouseup=()=>{if(!down)return;down=false;throwStone()};
+function throwStone(){const p=charge,a=angle()*Math.PI/180,sp=8+p*22;
+ stone={z:1.2,h:1.3,x:(mx/W-.5)*.6,vz:sp*Math.cos(a),vh:sp*Math.sin(a),vx:(mx/W-.5)*.4,spin:0,done:false,sinkT:0};skips=0;last='';sfxThrow(p);throws++}
+function update(dt){
+ if(down){charge+=cdir*dt*.9;if(charge>1){charge=1;cdir=-1}if(charge<0){charge=0;cdir=1}}
+ if(stone&&!stone.done){const s=stone;s.vh-=9.8*dt;s.z+=s.vz*dt;s.h+=s.vh*dt;s.x+=s.vx*dt;s.spin+=dt*30;s.vz*=Math.pow(.985,dt*60*.1);
+  if(s.h<=0){const ratio=-s.vh/s.vz;ripples.push({z:s.z,x:s.x,r:.05,a:1});
+   if(ratio<.42&&s.vz>2.5){skips++;s.h=0;s.vh=Math.max(-s.vh*.55,s.vz*.06);s.vz*=.78+Math.random()*.06;s.vx+=(Math.random()-.5)*.3;sfxSkip(s.z);
+    for(let i=0;i<8;i++)splashes.push({z:s.z,x:s.x,h:0,vx:(Math.random()-.5)*1,vh:1+Math.random()*1.5,vz:s.vz*.2*Math.random(),l:.6})}
+   else{s.done=true;sfxSink(s.z);for(let i=0;i<20;i++)splashes.push({z:s.z,x:s.x,h:0,vx:(Math.random()-.5)*1.5,vh:1.5+Math.random()*3,vz:(Math.random()-.5),l:1});
+    for(let k=1;k<4;k++)setTimeout(()=>ripples.push({z:s.z,x:s.x,r:.05,a:1}),k*250);
+    const d=s.z.toFixed(1);last=`${skips} skip${skips==1?'':'s'} — ${d} m`+(ratio>=.42&&skips==0?'  (too steep — aim lower!)':'');
+    if(skips>best){best=skips;last+='  NEW BEST!'}if(s.z>bestD)bestD=+d;save()}}}
+ const target=stone?Math.max(0,stone.z-6):0;camZ+=(target-camZ)*Math.min(1,dt*1.5);
+ if(stone&&stone.done){stone.sinkT+=dt;if(stone.sinkT>2.5)camZ+=(0-camZ)*Math.min(1,dt*1)}
+ ripples.forEach(r=>{r.r+=dt*.9;r.a-=dt*.35});ripples=ripples.filter(r=>r.a>0);
+ splashes.forEach(p=>{p.vh-=9.8*dt;p.h+=p.vh*dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.l-=dt});splashes=splashes.filter(p=>p.l>0&&p.h>-.1);}
+let T=0;
+function draw(){T+=1/60;
+ // sky
+ let sg=g.createLinearGradient(0,0,0,HZ);sg.addColorStop(0,'#1b2350');sg.addColorStop(.45,'#7a4a78');sg.addColorStop(.8,'#f08a5a');sg.addColorStop(1,'#ffcf7a');g.fillStyle=sg;g.fillRect(0,0,W,HZ+1);
+ stars.forEach(s=>{g.fillStyle=`rgba(255,255,255,${(.3+.3*Math.sin(T*2+s[2]*9))*(1-s[1]*2.5)})`;g.fillRect(s[0]*W,s[1]*HZ,1.5,1.5)});
+ const sx=W*.62,sy=HZ-H*.03;let sun=g.createRadialGradient(sx,sy,0,sx,sy,H*.35);sun.addColorStop(0,'rgba(255,240,200,1)');sun.addColorStop(.08,'rgba(255,210,140,.9)');sun.addColorStop(.3,'rgba(255,150,80,.25)');sun.addColorStop(1,'rgba(255,120,60,0)');g.fillStyle=sun;g.fillRect(0,0,W,HZ);
+ // hills
+ ['#3a2a48','#2a1f38','#1a1426'].forEach((col,i)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,HZ);const pts=hills[i];for(let k=0;k<pts.length;k++)g.lineTo(k/(pts.length-1)*W,HZ-H*(.04+.025*i)-pts[k]*H*.004*(i+1)-(i==2&&k<15?H*.05*(1-k/15):0));g.lineTo(W,HZ);g.fill()});
+ // water
+ let wg=g.createLinearGradient(0,HZ,0,H);wg.addColorStop(0,'#c77a63');wg.addColorStop(.15,'#5a3c5c');wg.addColorStop(1,'#0c1424');g.fillStyle=wg;g.fillRect(0,HZ,W,H-HZ);
+ // sun glitter path
+ for(let i=0;i<260;i++){const r=Math.random(),y=HZ+Math.pow(r,2)*(H-HZ),spread=(y-HZ)*.25+6;const x=sx+(Math.random()-.5)*spread*2*(1+Math.random());
+  g.fillStyle=`rgba(255,${200+Math.random()*50|0},150,${(1-r)*.7})`;g.fillRect(x,y,2+(1-r)*14*Math.random(),1+r*1.5)}
+ // wave lines
+ g.strokeStyle='rgba(255,255,255,.05)';for(let i=1;i<40;i++){const z=camZ+i*i*.15+((camZ*0)%1);const p=proj(z,0);if(p.y>H)continue;g.beginPath();for(let x=0;x<=W;x+=20)g.lineTo(x,p.y+Math.sin(x*.02+T*1.5+i)*p.s*.01);g.stroke()}
+ // ripples
+ ripples.forEach(r=>{const p=proj(r.z,0,r.x);g.strokeStyle=`rgba(255,230,210,${r.a*.6})`;g.lineWidth=Math.max(1,p.s*.006);g.beginPath();g.ellipse(p.x,p.y,r.r*p.s,r.r*p.s*.18,0,0,7);g.stroke();
+  g.strokeStyle=`rgba(255,230,210,${r.a*.25})`;g.beginPath();g.ellipse(p.x,p.y,r.r*p.s*.6,r.r*p.s*.11,0,0,7);g.stroke()});g.lineWidth=1;
+ splashes.forEach(s=>{const p=proj(s.z,s.h,s.x);g.fillStyle=`rgba(230,240,255,${Math.min(1,s.l)})`;g.beginPath();g.arc(p.x,p.y,Math.max(.8,p.s*.012),0,7);g.fill()});
+ // stone
+ if(stone&&!(stone.done)){const s=stone,p=proj(s.z,s.h,s.x),sh=proj(s.z,0,s.x),r=Math.max(1.5,p.s*.035);
+  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(sh.x,sh.y,r,r*.25,0,0,7);g.fill();
+  const sg2=g.createRadialGradient(p.x-r*.3,p.y-r*.3,0,p.x,p.y,r);sg2.addColorStop(0,'#c9c2b8');sg2.addColorStop(1,'#4a4440');g.fillStyle=sg2;g.beginPath();g.ellipse(p.x,p.y,r,r*(.35+.15*Math.sin(s.spin)),Math.sin(s.spin*.3)*.2,0,7);g.fill()}
+ // hand + aim
+ if(!stone||stone.done){const a=angle(),bx=W*.5,by=H*.92;g.save();g.translate(bx,by);g.rotate(-a*Math.PI/180);g.strokeStyle='rgba(255,255,255,.5)';g.setLineDash([6,6]);g.beginPath();g.moveTo(0,0);g.lineTo(140,0);g.stroke();g.restore();g.setLineDash([]);
+  g.fillStyle='#fff';g.font='14px -apple-system';g.fillText(a.toFixed(0)+'°',bx+150*Math.cos(a*Math.PI/180),by-150*Math.sin(a*Math.PI/180));
+  const st=g.createRadialGradient(bx-8,by-6,0,bx,by,24);st.addColorStop(0,'#d8d0c4');st.addColorStop(1,'#565048');g.fillStyle=st;g.beginPath();g.ellipse(bx,by,24,10,0,0,7);g.fill();
+  if(down){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(W/2-120,H-30,240,12);const pg=g.createLinearGradient(W/2-120,0,W/2+120,0);pg.addColorStop(0,'#6cf');pg.addColorStop(.75,'#ffd36b');pg.addColorStop(1,'#f55');g.fillStyle=pg;g.fillRect(W/2-120,H-30,240*charge,12)}}
+ // vignette
+ const vg=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.9);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+ document.getElementById('hud').innerHTML=`Skips: <b>${skips}</b> &nbsp; Best: <b>${best}</b> &nbsp; Farthest: <b>${bestD} m</b> &nbsp; Throws: ${throws}`+(stone&&!stone.done?`<br>${stone.z.toFixed(1)} m`:'')+(last?`<br><span style="font-size:24px">${last}</span>`:'');}
+let lt=performance.now();function loop(t){const dt=Math.min(.05,(t-lt)/1000);lt=t;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,121 @@
+In This Town Maker
+Storyteller voice: Kokoro-82M by hexgrad (Apache-2.0), ONNX version by onnx-community. Runs on the device.
+Pronunciation: phonemizer.js by Xenova (Apache-2.0), which contains eSpeak NG (GPL-3.0).
+ONNX Runtime Web by Microsoft (MIT). three.js (MIT). mp4-muxer by Vanilagy (MIT).
+Real people and many of their moves: Microsoft Rocketbox Avatar Library (MIT, Copyright (c) 2020 Microsoft), https://github.com/microsoft/Microsoft-Rocketbox. Full licence in people/LICENSE.txt.
+Other moves: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Real places: 360 degree photos from Poly Haven (CC0), https://polyhaven.com/hdris.
+Understanding sentences: all-MiniLM-L6-v2 by sentence-transformers (Apache-2.0). Runs on the device.
+The blocky people and places are made by the app itself.
+
+Recorded sounds and music (all shortened for this app):
+R26-27-Sword Whooshes by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Weapons_Swords
+R26-28-Sword Whooshes by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Weapons_Swords
+R09-48-Huge Explosion with Wood and Sand Debris by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Explosions
+R09-53-Huge Explosion by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Explosions
+EXPLReal_Explosion; good by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_EXPLOSIONS
+Der Kleber Sting by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Der%20Kleber%20Sting.mp3
+FOODMisc_Cork out of a champagne bottle by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_FOOD_DRINK
+TOONPop_Comedy cartoon cork pop by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_CARTOON
+R30-41-Pull Corks Out of Bottle by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Foley_Props_5
+R04-40-Department Store Chimes by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Bells_Horns_Whistles
+Jubilant Fanfare.mp3 by United States Navy Band. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Jubilant_Fanfare.mp3
+Ceremonial Fanfare - Concert Band - United States Air Force Heritage of America Band.mp3 by United States Air Force Heritage of America Band. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Ceremonial_Fanfare_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3
+WWS CashregisteratWolkoffHouseMuseum.ogg by Work With Sounds / Werstas. CC BY 4.0 https://creativecommons.org/licenses/by/4.0 https://commons.wikimedia.org/wiki/File:WWS_CashregisteratWolkoffHouseMuseum.ogg
+R21-51-Slide Whistle by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Bells_Horns_Whistles
+AIRBrst_Carbon dioxide fire extinguisher; long blast by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_AIR
+WHSH-FIREWORKS_Fireworks launching swooshes by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_SWOOSHES
+Bristol Chimes.ogg by BristolStories (freesound.org), via Wikimedia Commons. CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Bristol_Chimes.ogg
+Windchimes.ogg by Esc861. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Windchimes.ogg
+TOONBoing_Large spring snaps with a twang by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_CARTOON
+G39-03-Cartoon Boings by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_39_Miscellaneous
+G24-06-Body Fall on Wooden Floor by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_24_Body_Falls
+G24-10-Hard Fall on Wood by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_24_Body_Falls
+G24-11-Single Body Fall on Wood by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_24_Body_Falls
+FGHTImpt_Fist crack; face punch by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_FIGHT
+R19-27-Big Fight Punches by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Fights
+R15-03-Boxing Punches by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Fights
+GLASCrsh_Small glass breaks by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_GLASS
+R28-11-Glass Windows Break by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Crashes
+DOORWood_Large wooden door opens with extreme creak; by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_DOORS
+R09-01-Metal Door Slam by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Doors
+G31-05-Wooden Door Slam by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_31_Doors
+G31-02-Wooden Door Open and Slam by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_31_Doors
+R09-26-Various Knocks by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Doors
+VEHSirn_Old mechanical police siren by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_VEHICLES
+R18-43-Siren Recorded in Studio by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Sirens
+R23-34-Raining on Ground by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Nature_Rain
+R23-32-Rain Downpour by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Nature_Rain
+THUN_Thunderclap; strong but dull; could be explo by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_WEATHER
+G46-10-Thunderclap and Roll by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_46_Thunderstorm_Rain
+HMNHart_Human heartbeat by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_HUMAN
+VOXScrm_Woman screams by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_VOICES
+VOXScrm_Woman screams in dismay by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_VOICES
+R15-32-Man Laughing Heartily by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Men_1
+R15-87-Young Woman Laughing by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Women
+R16-05-Children Laughing by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Children
+R27-20-Small Crowd Gasps by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Crowds_Indoor_2
+WINDTonl_Spooky singing ghost wind by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_WIND
+R21-46-Strumming Piano Strings by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Music
+R15-42-Man Sighing by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Men_1
+R15-52-Man Breathing In and Out by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Men_1
+R15-30-Man Breathing Heavily by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Men_1
+SPRTCourt_Basketball being dropped no cement by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_SPORTS
+R10-40-Muffled Running or Jogging by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Footsteps_2
+R10-33-Running By on Tile or Wooden Floor by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Footsteps_2
+R27-45-Footsteps on Hard Surface by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Footsteps_4
+R10-05-Footsteps on Hard Tile Floor by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Footsteps_1
+Burp.ogg by ezwa. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Burp.ogg
+R15-37-Fart Noises by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Mixed
+Sneezing 0.ogg by ezwa. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Sneezing_0.ogg
+R20-21-Telephone Rings - Metal Bell by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Communications
+R04-27-One Single Telephone Ring by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Communications
+R20-16-Mechanical Clock Tick-Tocks by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Machines_2
+R28-23-Clock Ticking by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Machines_2
+R01-52-Large Dog Barking by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Animals_Dogs
+R01-62-Single Dog Barks by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Animals_Dogs
+R29-52-Small Dog Barks by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Animals_Dogs
+G12-36-Cat Meows by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_12_Animals
+R15-51-Man Sleeping Noisily by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Men_1
+R15-28-Chewing Sounds by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Mixed
+R15-43-Woman Sobbing by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Women
+R22-12-Eerie Whistling Wind by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Nature_Wind
+R22-14-Classic Whistling Wind by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Nature_Wind
+R02-03-Small Crowd Cheering by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Crowds_Indoor_2
+R07-40-Whoops, Whistles, Laughter by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Crowds_Indoor_2
+R03-50-Auto Drive By by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Cars_2
+G13-25-Car Fast Drive By by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_13_13.1_Cars
+R23-45-Jumping Into Water by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Water_2
+R23-38-Oar Splash by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Water_2
+MECHSwtch_Footsteps; turning off several light switches by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_MECHANICAL
+R15-54-Woman Out of Breath by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Women
+R15-47-Heavy Breathing by USC Cinema sound effects collection, provided by Craig Smith (Red Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Red_Library_Voices_Mixed
+G31-05-Wooden Door Slam + DOORWood_Large wooden door opens slowly with extreme (handle, then creak) by USC Cinema sound effects collection, provided by Craig Smith (Gold Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/GOLD_TAPE_31_Doors
+EXPLReal_Single heavy explosions 1 (pitched down) by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_EXPLOSIONS
+EXPLReal_Heavy explosion with reverberation (pitched down) by USC Cinema sound effects collection, provided by Craig Smith (SSE Library). CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/SSE_Library_EXPLOSIONS
+All Alone Waltz (Irving Berlin), Victor record, recorded 1924-09-12 (moved back and forth by hand-scratch speed curve) by Paul Whiteman Orchestra. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://archive.org/details/loc-jukebox-71232-all-alone-waltz
+John Bartmann - abandoned-subway-master.ogg by John Bartmann. CC0 http://creativecommons.org/publicdomain/zero/1.0/deed.en https://commons.wikimedia.org/wiki/File:John_Bartmann_-_abandoned-subway-master.ogg
+Ossuary 6 - Air by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3
+Chopin: Prelude in E minor, Op. 28 No. 4 by Ivan Ilić (piano). CC BY 3.0 https://creativecommons.org/licenses/by/3.0 https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_Prelude_Opus_28_n.4.ogg
+Gymnopédie No. 1 (Erik Satie) by Rafi Simcha (piano). CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ https://archive.org/details/ThreeGnossiennesErikSatie
+Sneaky Snitch by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3
+Fluffing a Duck by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3
+Lewis and Dekalb by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lewis%20and%20Dekalb.mp3
+Redletter by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Redletter.mp3
+This House by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/This%20House.mp3
+Red Hair, Blue Sky by Monplaisir. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/Monplaisir-RelaxingUkulele
+Carpe Diem by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carpe%20Diem.mp3
+Grieg: In the Hall of the Mountain King (Musopen) by Grieg, Edvard; Musopen Symphony Orchestra. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg
+Clenched Teeth by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clenched%20Teeth.mp3
+Dancing in the street (LOFI AMBIENT SONGS !) by Loyalty Freak Music. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://archive.org/details/loyalty-freak-music-lofi-ambient-songs
+Gone Beyond by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gone%20Beyond.mp3
+Dreams Become Real by Kevin MacLeod (incompetech.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreams%20Become%20Real.mp3
+Squeaky Computer Chair by Purrple Cat (purrplecat.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://archive.org/details/purrplecat-now-or-never
+Remembering Something I Forgot by Purrple Cat (purrplecat.com). CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://archive.org/details/purrplecat-now-or-never
+All Alone Waltz (Irving Berlin), Victor record, recorded 1924-09-12 by Paul Whiteman Orchestra. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://archive.org/details/loc-jukebox-71232-all-alone-waltz
+The First Waltz, Columbia record, recorded 1923-05-16 by Columbia Dance Orchestra. Public domain https://creativecommons.org/publicdomain/mark/1.0/ https://archive.org/details/loc-jukebox-817334-the-first-waltz
+
+Objects, surfaces and skies by Poly Haven. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://polyhaven.com (made smaller for this app)
+Car Concept by Eric Chadwick, Darmstadt Graphics Group GmbH. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept (made smaller for this app)
+Barramundi Fish by Microsoft. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BarramundiFish (made smaller for this app)
+Moon map by NASA's Scientific Visualization Studio. Public domain  https://svs.gsfc.nasa.gov/4720 (made smaller for this app)

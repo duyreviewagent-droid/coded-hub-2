@@ -1,0 +1,4 @@
+// Saved videos, your own sounds/pictures, and finished voice lines. Everything stays on this device.
+let db; const open = () => db ||= new Promise((ok, no) => { const r = indexedDB.open('in-this-town', 1); r.onupgradeneeded = () => { for (const s of ['videos', 'files', 'voices']) r.result.createObjectStore(s); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const run = async (s, mode, f) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction(s, mode), q = f(t.objectStore(s)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
+export const get = (s, k) => run(s, 'readonly', o => o.get(k)), put = (s, k, v) => run(s, 'readwrite', o => o.put(v, k)), del = (s, k) => run(s, 'readwrite', o => o.delete(k)), list = s => run(s, 'readonly', o => o.getAll()), keys = s => run(s, 'readonly', o => o.getAllKeys());

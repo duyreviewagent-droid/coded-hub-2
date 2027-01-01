@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><script>window.__HUB={"platform": "web", "id": "cp-gotoryan", "home": "/coded-hub/", "apps": [{"id": "cp-gotoryan", "pad": {"left": "wasd", "buttons": [["Space", "SPACE"], ["ShiftLeft", "SHIFT", "hold"], ["KeyE", "E"], ["Enter", "OK"], ["Escape", "ESC"]], "right": "arrows"}}]};</script><script src="/coded-hub/kit.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go to Ryan!</title>
+<style>
+  :root { --ink: #fff7ea; --gold: #f2c46d; --dim: rgba(255,247,234,.6); --panel: rgba(18,14,10,.78); --serif: "Iowan Old Style", "Palatino", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0907; overflow: hidden; color: var(--ink); font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; user-select: none; -webkit-user-select: none; cursor: default; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #overlay { pointer-events: none; z-index: 2; }
+  .screen { position: fixed; inset: 0; display: none; z-index: 10; }
+  .screen.show { display: flex; }
+  button { font: inherit; color: var(--ink); background: rgba(255,247,234,.08); border: 1px solid rgba(255,247,234,.25); border-radius: 10px; padding: 11px 22px; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+  button:hover { background: rgba(242,196,109,.2); border-color: var(--gold); }
+  button:active { transform: scale(.97); }
+  button.big { font-size: 20px; padding: 14px 40px; min-width: 280px; }
+  button.primary { background: linear-gradient(#f4cd7c, #d9a246); color: #2a1a06; border-color: #ffe2a8; font-weight: 700; }
+  button.primary:hover { background: linear-gradient(#ffe0a0, #e6b257); }
+  button:disabled { opacity: .35; cursor: not-allowed; }
+  /* loading */
+  #loading { flex-direction: column; align-items: center; justify-content: center; background: #0b0907; z-index: 50; }
+  #loading h1 { font-family: var(--serif); font-size: 64px; margin: 0 0 24px; font-weight: 600; letter-spacing: .5px; }
+  #loadbarO { width: 360px; height: 4px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
+  #loadbar { height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+  #loadtext { margin-top: 12px; color: var(--dim); font-size: 13px; }
+  /* title */
+  #title { flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 7vw; background: linear-gradient(90deg, rgba(8,6,4,.85), rgba(8,6,4,.35) 45%, rgba(0,0,0,0) 70%); }
+  #title h1 { font-family: var(--serif); font-size: clamp(56px, 8vw, 118px); margin: 0; line-height: .95; font-weight: 600; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  #title h1 em { color: var(--gold); font-style: normal; }
+  #title .tag { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--dim); margin: 14px 0 40px; max-width: 520px; line-height: 1.4; }
+  #title .menu { display: flex; flex-direction: column; gap: 12px; }
+  #title .menu button { text-align: left; }
+  #title .prog { margin-top: 26px; color: var(--dim); font-size: 13px; }
+  /* chapters */
+  #chapters { flex-direction: column; background: rgba(8,6,4,.9); padding: 34px 5vw; overflow: auto; }
+  #chapters h2, #memories h2, #settings h2 { font-family: var(--serif); font-size: 40px; margin: 0 0 6px; font-weight: 600; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  .tabs button { padding: 8px 14px; font-size: 13px; }
+  .tabs button.on { background: rgba(242,196,109,.25); border-color: var(--gold); }
+  .wtitle { font-family: var(--serif); font-size: 26px; } .wsub { color: var(--dim); font-style: italic; margin: 2px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .ch { text-align: left; padding: 14px; border-radius: 12px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; }
+  .ch .n { font-size: 12px; color: var(--gold); letter-spacing: 1px; } .ch .t { font-family: var(--serif); font-size: 19px; } .ch .s { font-size: 12px; color: var(--dim); }
+  .ch.locked { opacity: .35; }
+  .backrow { margin-top: 22px; display: flex; gap: 12px; }
+  /* memories */
+  #studio { flex-direction: column; background: rgba(8,6,4,.94); padding: 34px 5vw; }
+  #studio h2 { font-family: var(--serif); font-size: 40px; margin: 0 0 6px; font-weight: 600; }
+  #studio .wsub b { color: var(--ink); font-style: normal; }
+  #vlist { flex: 1; overflow: auto; border-top: 1px solid rgba(255,247,234,.1); }
+  .vrow { display: flex; align-items: center; gap: 16px; padding: 10px 12px; border-bottom: 1px solid rgba(255,247,234,.07); cursor: pointer; }
+  .vrow.sel { background: rgba(242,196,109,.12); }
+  .vrow .vn { width: 110px; flex: none; font-size: 12px; color: var(--gold); letter-spacing: .5px; }
+  .vrow .vt { flex: 1; font-family: var(--serif); font-size: 18px; line-height: 1.35; }
+  .vrow.got .vt::after { content: '  ✓'; color: #8fd18f; font-family: -apple-system, sans-serif; font-size: 14px; }
+  .vrow .vb { display: flex; gap: 6px; flex: none; }
+  .vrow .vb button { padding: 6px 12px; font-size: 13px; }
+  .vrow .vb button.recording { background: #b8261c; border-color: #ff6a5a; animation: recp 1s infinite; }
+  @keyframes recp { 50% { opacity: .65 } }
+  #memories { flex-direction: column; background: rgba(8,6,4,.92); padding: 34px 5vw; overflow: auto; }
+  .polaroids { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin-top: 18px; }
+  .pol { background: #f3ede0; color: #2b241b; padding: 12px 12px 16px; border-radius: 3px; box-shadow: 0 6px 20px rgba(0,0,0,.5); transform: rotate(var(--r)); font-family: var(--serif); }
+  .pol .ph { height: 130px; background: linear-gradient(135deg, #6b5a44, #2d2419); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: rgba(255,240,210,.55); font-size: 40px; }
+  .pol .cap { font-size: 14px; line-height: 1.35; margin-top: 10px; font-style: italic; }
+  .pol .no { font-size: 11px; color: #8a7a62; margin-top: 6px; letter-spacing: 1px; }
+  .pol.missing { opacity: .25; }
+  /* settings / pause */
+  #settings, #pause { align-items: center; justify-content: center; background: rgba(8,6,4,.72); }
+  .panel { background: var(--panel); border: 1px solid rgba(255,247,234,.15); border-radius: 18px; padding: 30px 36px; min-width: 420px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .panel h2 { font-family: var(--serif); font-size: 34px; margin: 0 0 16px; font-weight: 600; }
+  .panel .col { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 10px 0; }
+  .row label { color: var(--dim); }
+  input[type=range] { width: 200px; accent-color: var(--gold); }
+  select { font: inherit; background: #221a12; color: var(--ink); border: 1px solid rgba(255,247,234,.25); border-radius: 8px; padding: 6px 10px; }
+  .keys { color: var(--dim); font-size: 13px; line-height: 1.7; margin-top: 14px; columns: 2; }
+  .keys b { color: var(--ink); font-weight: 600; }
+  /* HUD */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; display: none; }
+  #hud.show { display: block; }
+  #hearts { position: absolute; left: 26px; top: 22px; display: flex; gap: 6px; font-size: 26px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+  #hearts .h.off { opacity: .2; filter: grayscale(1); }
+  #chap { position: absolute; left: 26px; top: 62px; font-family: var(--serif); font-size: 15px; color: var(--dim); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+  #cogs { position: absolute; right: 26px; top: 22px; font-size: 18px; text-shadow: 0 1px 6px rgba(0,0,0,.8); text-align: right; }
+  #cogs .c { color: var(--gold); font-weight: 700; }
+  #tools { position: absolute; right: 26px; bottom: 24px; display: flex; gap: 10px; }
+  .tool { background: var(--panel); border: 1px solid rgba(255,247,234,.18); border-radius: 12px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .tool .ic { font-size: 22px; } .tool .b { font-size: 10px; color: var(--gold); letter-spacing: 1px; }
+  .tool.active { border-color: var(--gold); box-shadow: 0 0 16px rgba(242,196,109,.35); }
+  #fuel { position: absolute; left: 50%; bottom: 90px; width: 160px; height: 6px; margin-left: -80px; background: rgba(0,0,0,.4); border-radius: 3px; display: none; }
+  #fuel i { display: block; height: 100%; width: 100%; background: #ffae4a; border-radius: 3px; }
+  #toast { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .5s; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+  #toast.show { opacity: 1; }
+  #toast .a { font-size: 13px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  #toast .b { font-family: var(--serif); font-size: 46px; font-weight: 600; margin-top: 6px; }
+  #toast .c { font-family: var(--serif); font-style: italic; color: var(--dim); font-size: 18px; margin-top: 4px; }
+  #hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--panel); border-radius: 12px; padding: 10px 18px; font-size: 15px; opacity: 0; transition: opacity .4s; max-width: 640px; text-align: center; }
+  #hint.show { opacity: 1; }
+  #hint b { color: var(--gold); }
+  #prompt { position: absolute; left: 50%; top: 62%; transform: translateX(-50%); background: var(--panel); border: 1px solid rgba(242,196,109,.4); border-radius: 10px; padding: 7px 14px; font-size: 15px; opacity: 0; transition: opacity .2s; }
+  #prompt.show { opacity: 1; } #prompt b { display: inline-block; background: var(--gold); color: #2a1a06; border-radius: 5px; padding: 1px 8px; margin-right: 8px; }
+  #act { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: var(--panel); border: 1px solid rgba(242,196,109,.35); border-radius: 12px; padding: 10px 18px; font-size: 16px; opacity: 0; transition: opacity .25s; text-align: center; min-width: 260px; }
+  #act.show { opacity: 1; } #act b { color: var(--gold); } #act small { color: var(--dim); font-size: 11px; }
+  #act .meter { height: 8px; background: rgba(0,0,0,.45); border-radius: 4px; margin: 6px 0 2px; overflow: hidden; } #act .meter i { display: block; height: 100%; border-radius: 4px; }
+  #note { align-items: center; justify-content: center; background: rgba(8,6,4,.55); z-index: 12; }
+  #note .paper { width: min(520px, 86vw); background: #f2ead2; color: #2b2418; padding: 40px 44px 26px; border-radius: 3px; box-shadow: 0 20px 60px rgba(0,0,0,.6); transform: rotate(-1.5deg); font-family: "Bradley Hand", "Snell Roundhand", "Segoe Script", cursive; font-size: 26px; line-height: 1.45; background-image: repeating-linear-gradient(transparent 0 37px, rgba(60,90,160,.18) 37px 38px); }
+  #note .sig { font-family: -apple-system, sans-serif; font-size: 12px; color: #8a7a62; text-align: right; margin-top: 18px; letter-spacing: 1px; }
+  #saved { position: fixed; right: 24px; bottom: 90px; font-size: 12px; letter-spacing: 2px; color: var(--gold); opacity: 0; z-index: 6; pointer-events: none; }
+  #saved.show { animation: savedf 1.6s ease-out; }
+  @keyframes savedf { 0% { opacity: 0 } 15% { opacity: 1 } 70% { opacity: 1 } 100% { opacity: 0 } }
+  #bossbar { position: absolute; left: 50%; top: 26px; width: 440px; margin-left: -220px; display: none; text-align: center; }
+  #bossbar .nm { font-family: var(--serif); font-size: 20px; text-shadow: 0 2px 8px rgba(0,0,0,.8); margin-bottom: 6px; }
+  #bossbar .bar { height: 8px; background: rgba(0,0,0,.5); border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); }
+  #bossbar .bar i { display: block; height: 100%; background: linear-gradient(90deg, #d24b2a, #f2a24d); width: 100%; transition: width .3s; }
+  /* dialogue */
+  #talk { position: fixed; left: 50%; bottom: 5vh; transform: translateX(-50%); width: min(820px, 90vw); z-index: 8; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  #talk.show { opacity: 1; }
+  #talk .box { background: linear-gradient(rgba(16,12,8,.86), rgba(16,12,8,.92)); border: 1px solid rgba(242,196,109,.3); border-radius: 16px; padding: 16px 22px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  #talk .who { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  #talk .who.C { color: #9fd0ff; } #talk .who.R { color: #ffb38a; } #talk .who.G { color: #d7c7a5; }
+  #talk .txt { font-family: var(--serif); font-size: 22px; line-height: 1.4; }
+  #talk .skip { font-size: 11px; color: var(--dim); text-align: right; margin-top: 6px; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 20; transition: opacity .45s; }
+  #fade.on { opacity: 1; }
+  #letter { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+  #letter::before, #letter::after { content: ''; position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .6s; }
+  #letter::before { top: 0; } #letter::after { bottom: 0; }
+  #letter.on::before, #letter.on::after { height: 9vh; }
+  /* chapter end */
+  #done { align-items: center; justify-content: center; background: rgba(8,6,4,.7); }
+  #done .panel { text-align: center; min-width: 520px; }
+  #done .k { color: var(--gold); letter-spacing: 3px; font-size: 12px; text-transform: uppercase; }
+  #done .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+  #done .stats div { background: rgba(255,255,255,.05); border-radius: 10px; padding: 12px; } #done .stats b { display: block; font-size: 24px; margin-top: 4px; }
+  #done .pol { max-width: 300px; margin: 0 auto 20px; --r: -2deg; }
+  #done .btns { display: flex; gap: 12px; justify-content: center; }
+  #dbg { position: fixed; left: 8px; bottom: 8px; font: 11px/1.4 Menlo, monospace; color: #9f9; z-index: 30; white-space: pre; pointer-events: none; text-shadow: 0 0 3px #000; }
+  #credits { flex-direction: column; align-items: center; justify-content: center; background: #000; text-align: center; }
+  #credits h1 { font-family: var(--serif); font-size: 72px; margin: 0; } #credits p { color: var(--dim); font-family: var(--serif); font-size: 18px; max-width: 640px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="overlay"></canvas>
+<div id="letter"></div>
+
+<div id="loading" class="screen show"><h1>Go to Ryan!</h1><div id="loadbarO"><div id="loadbar"></div></div><div id="loadtext">Winding the watch…</div></div>
+
+<div id="title" class="screen">
+  <h1>Go to <em>Ryan!</em></h1>
+  <div class="tag">One night. A hundred rooms between you and your brother. You are six inches tall, and the ferry leaves at dawn.</div>
+  <div class="menu">
+    <button class="big primary" id="bContinue">Continue</button>
+    <button class="big" id="bNew">New Story</button>
+    <button class="big" id="bChapters">Chapters</button>
+    <button class="big" id="bMemories">Memories</button>
+    <button class="big" id="bStudio">Voice Studio</button>
+    <button class="big" id="bSettings">Settings</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<div id="chapters" class="screen">
+  <h2>Chapters</h2>
+  <div class="tabs" id="wtabs"></div>
+  <div class="wtitle" id="wname"></div><div class="wsub" id="wsub"></div>
+  <div class="grid" id="cgrid"></div>
+  <div class="backrow"><button id="bChBack">Back</button></div>
+</div>
+
+<div id="memories" class="screen">
+  <h2>Memories</h2>
+  <div class="wsub" id="memcount"></div>
+  <div class="polaroids" id="pols"></div>
+  <div class="backrow"><button id="bMemBack">Back</button></div>
+</div>
+
+<div id="studio" class="screen">
+  <h2>Voice Studio</h2>
+  <div class="wsub" id="vnote"></div>
+  <div class="tabs" id="vtabs"></div>
+  <div id="vlist"></div>
+  <div class="backrow"><button id="bStudioBack">Back</button><button id="bStudioFolder">Show recordings folder</button></div>
+</div>
+
+<div id="settings" class="screen">
+  <div class="panel">
+    <h2>Settings</h2>
+    <div class="row"><label>Music</label><input type="range" id="sMusic" min="0" max="1" step="0.05"></div>
+    <div class="row"><label>Voices</label><input type="range" id="sVoice" min="0" max="1" step="0.05"></div>
+    <div class="row"><label>Sound effects</label><input type="range" id="sSfx" min="0" max="1" step="0.05"></div>
+    <div class="row"><label>Graphics</label><select id="sQ"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option><option value="3">Ultra (ambient occlusion)</option></select></div>
+    <div class="row"><label>Depth of field (miniature look)</label><select id="sDof"><option value="1">On</option><option value="0">Off</option></select></div>
+    <div class="row"><label>Camera turn speed</label><input type="range" id="sCam" min="0.3" max="2" step="0.1"></div>
+    <div class="keys"><b>WASD</b> move<br><b>Shift</b> sprint<br><b>Space</b> jump / double jump<br><b>F</b> dash<br><b>C / Ctrl</b> ground pound (in the air)<br><b>E</b> use / interact<br><b>Left click</b> left-hand tool<br><b>Right click</b> right-hand tool<br><b>Mouse to screen edge / ← →</b> turn camera<br><b>Scroll</b> zoom<br><b>P / Esc</b> pause<br><b>Enter</b> next line</div>
+    <div class="backrow"><button id="bSetBack">Done</button></div>
+  </div>
+</div>
+
+<div id="pause" class="screen">
+  <div class="panel"><h2>Paused</h2>
+    <div class="col">
+      <button class="primary" id="pResume">Resume</button>
+      <button id="pCheck">Restart from checkpoint</button>
+      <button id="pRestart">Restart chapter</button>
+      <button id="pSettings">Settings</button>
+      <button id="pChapters">Chapters</button>
+      <button id="pTitle">Quit to title</button>
+    </div>
+    <div class="keys" id="pkeys"></div>
+  </div>
+</div>
+
+<div id="done" class="screen">
+  <div class="panel">
+    <div class="k" id="dk">Chapter complete</div>
+    <h2 id="dtitle"></h2>
+    <div class="stats"><div>Time<b id="dtime"></b></div><div>Cogs<b id="dcogs"></b></div><div>Falls<b id="ddeaths"></b></div><div>Memory<b id="dmem"></b></div></div>
+    <div id="dpol"></div>
+    <div class="btns"><button class="primary big" id="dNext">Next chapter</button><button id="dChapters">Chapters</button></div>
+  </div>
+</div>
+
+<div id="credits" class="screen"><h1>Go to Ryan!</h1><p id="credtext"></p><button id="bCredBack" style="margin-top:30px">Back to title</button></div>
+
+<div id="hud">
+  <div id="hearts"></div>
+  <div id="chap"></div>
+  <div id="cogs"></div>
+  <div id="bossbar"><div class="nm" id="bossname"></div><div class="bar"><i id="bossfill"></i></div></div>
+  <div id="toast"><div class="a" id="ta"></div><div class="b" id="tb"></div><div class="c" id="tc"></div></div>
+  <div id="hint"></div>
+  <div id="prompt"></div>
+  <div id="act"></div>
+  <div id="fuel"><i id="fuelfill"></i></div>
+  <div id="tools"></div>
+</div>
+<div id="note" class="screen"><div class="paper"><div id="notetext"></div><div class="sig">E to put it back</div></div></div>
+<div id="talk"><div class="box"><div class="who" id="twho"></div><div class="txt" id="ttxt"></div><div class="skip">Enter ▸</div></div></div>
+<div id="saved">SAVED</div>
+<div id="fade"></div>
+<div id="dbg"></div>
+
+<script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

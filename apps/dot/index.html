@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><script>window.__HUB={"platform": "web", "id": "dot", "home": "/coded-hub/", "apps": [{"id": "dot", "pad": null}]};</script><script src="/coded-hub/kit.js"></script><title>Dot</title><body style="margin:0;background:#111;color:#fff;font:20px sans-serif;overflow:hidden">
+<div id=s style="position:fixed;top:10px;left:10px">Score 0 · 30s</div>
+<div id=d style="position:absolute;width:50px;height:50px;border-radius:50%;background:#f4a;cursor:pointer"></div>
+<script>let n=0,t=30;const m=()=>{d.style.left=Math.random()*(innerWidth-50)+'px';d.style.top=Math.random()*(innerHeight-50)+'px'};
+d.onclick=()=>{if(t>0){n++;m()}};m();const u=()=>s.textContent=t>0?`Score ${n} · ${t}s`:`Done! Score ${n} — refresh to retry`;
+setInterval(()=>{if(t>0)t--;u()},1000);setInterval(()=>t>0&&m(),900)</script>

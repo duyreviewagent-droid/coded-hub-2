@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><script>window.__HUB={"platform": "web", "id": "cp-human-detective", "home": "/coded-hub/", "apps": [{"id": "cp-human-detective", "pad": {"left": "wasd", "buttons": [["Space", "SPACE"], ["ShiftLeft", "SHIFT", "hold"], ["KeyE", "E"], ["Enter", "OK"], ["Escape", "ESC"]], "right": "arrows"}}]};</script><script src="/coded-hub/kit.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Blackwood Manor</title>
+<style>
+  :root { --ink: #ece4d4; --dim: #a39a88; --gold: #c9a45c; --red: #b5452f; --paper: #e9dfc6; --paperInk: #2b2216; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: var(--ink); user-select: none; -webkit-user-select: none;
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas#gl:active { cursor: grabbing; }
+  .sans { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .overlay { position: fixed; inset: 0; display: none; z-index: 10; }
+  .overlay.show { display: flex; }
+  button { font: inherit; cursor: pointer; }
+  kbd { font-family: -apple-system, "Helvetica Neue", sans-serif; font-size: 0.8em; color: #f3ead8; border: 1px solid #6b604e; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; margin: 0 2px; background: rgba(0,0,0,0.35); }
+
+  /* loading + title */
+  #load { position: fixed; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; background: #000; transition: opacity 1s; z-index: 30; }
+  body.ready #load { opacity: 0; pointer-events: none; }
+  #load .bar { width: 240px; height: 1px; background: #2a2620; }
+  #loadbar { height: 1px; width: 0; background: var(--gold); transition: width .3s; }
+  #loadtext { font-size: 12px; letter-spacing: .35em; color: #8a8070; text-transform: uppercase; }
+  #title { position: fixed; inset: 0; z-index: 12; display: none; flex-direction: column; justify-content: center; padding-left: 8vw;
+    background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,0) 70%); }
+  #title.show { display: flex; }
+  #title h1 { font-weight: 400; font-size: clamp(44px, 6.5vw, 96px); margin: 0; letter-spacing: .04em; line-height: 1; }
+  #title h2 { font-weight: 400; font-style: italic; color: var(--gold); margin: 14px 0 46px; font-size: clamp(16px, 1.6vw, 22px); letter-spacing: .08em; }
+  .menu button { display: block; background: none; border: none; color: var(--ink); font-size: 22px; padding: 9px 0; text-align: left; letter-spacing: .06em; opacity: .82; transition: opacity .2s, transform .2s; }
+  .menu button:hover, .menu button.sel { opacity: 1; transform: translateX(8px); color: #fff; }
+  .menu button::before { content: '— '; color: var(--gold); opacity: 0; }
+  .menu button:hover::before, .menu button.sel::before { opacity: 1; }
+  .menu button[disabled] { display: none; }
+  #title .foot { position: absolute; bottom: 28px; left: 8vw; font-size: 12px; color: #7d7466; letter-spacing: .12em; }
+
+  /* intro card */
+  #intro { align-items: center; justify-content: center; background: #000; z-index: 14; }
+  #intro .card { max-width: 640px; padding: 0 30px; font-size: 21px; line-height: 1.75; color: #dcd2bf; }
+  #intro .card p { margin: 0 0 18px; opacity: 0; transform: translateY(6px); transition: opacity 1.4s, transform 1.4s; }
+  #intro .card p.on { opacity: 1; transform: none; }
+  #intro .card .k { color: var(--gold); }
+  #intro .cont { margin-top: 30px; font-size: 13px; letter-spacing: .3em; color: #8b8170; text-transform: uppercase; opacity: 0; transition: opacity 1s; }
+  #intro .cont.on { opacity: 1; animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .35; } }
+
+  /* HUD */
+  .hud { position: fixed; pointer-events: none; z-index: 5; opacity: 0; transition: opacity .8s; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
+  body.playing .hud { opacity: 1; }
+  #roomName { top: 26px; left: 32px; font-size: 26px; letter-spacing: .04em; transition: opacity 1s; }
+  #roomName small { display: block; font-size: 12px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; margin-top: 4px; }
+  #clockHud { top: 30px; right: 32px; font-size: 18px; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
+  #clockHud small { display: block; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #7a7262; }
+  #prompt { left: 50%; bottom: 13vh; transform: translateX(-50%); font-size: 19px; letter-spacing: .03em; padding: 8px 18px; background: rgba(8,6,4,.55); border: 1px solid rgba(201,164,92,.35); border-radius: 4px; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  #prompt.on { opacity: 1; }
+  #hint { left: 32px; bottom: 26px; font-size: 13px; color: #9a907e; line-height: 2; }
+  #saved { right: 32px; bottom: 26px; font-size: 11px; letter-spacing: .35em; color: #8d8578; opacity: 0 !important; }
+  #saved.show { animation: flash 2.2s; }
+  @keyframes flash { 15%, 70% { opacity: 1; } }
+  #toast { left: 50%; top: 18vh; transform: translateX(-50%); font-size: 17px; color: var(--gold); letter-spacing: .05em; opacity: 0 !important; }
+  #toast.show { animation: flash 3.4s; }
+
+  /* dialogue */
+  #dialogue { align-items: flex-end; justify-content: center; pointer-events: none; z-index: 8; background: linear-gradient(0deg, rgba(0,0,0,.75), rgba(0,0,0,0) 45%); }
+  #dialogue .box { pointer-events: auto; width: min(1000px, 94vw); margin-bottom: 3.5vh; }
+  #dName { font-size: 15px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  #dName small { color: var(--dim); letter-spacing: .1em; text-transform: none; font-style: italic; margin-left: 10px; }
+  #dText { font-size: 22px; line-height: 1.55; min-height: 2.2em; color: #f2ead9; text-shadow: 0 1px 6px #000; }
+  #dOpts { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+  #dOpts button { text-align: left; background: rgba(10,8,6,.6); border: 1px solid rgba(201,164,92,.18); color: #e8dfcc; font-size: 16px; padding: 7px 12px; border-radius: 3px; transition: background .15s, border-color .15s; }
+  #dOpts button:hover, #dOpts button.sel { background: rgba(60,46,24,.75); border-color: rgba(201,164,92,.7); }
+  #dOpts button .n { color: var(--gold); margin-right: 10px; font-family: -apple-system, sans-serif; font-size: 13px; }
+  #dOpts button.asked { color: #9a917f; }
+  #dOpts button.accuse { color: #f0b2a0; border-color: rgba(181,69,47,.4); }
+  #dSkip { margin-top: 10px; font-size: 12px; color: #7f7666; letter-spacing: .2em; text-transform: uppercase; }
+
+  /* clue card */
+  #clue { align-items: center; justify-content: center; background: rgba(0,0,0,.55); z-index: 9; }
+  #clue .sheet { width: min(560px, 90vw); background: var(--paper); color: var(--paperInk); padding: 34px 40px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.6); transform: rotate(-0.6deg);
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.35), rgba(0,0,0,0) 60%), radial-gradient(ellipse at 80% 90%, rgba(120,90,40,.18), rgba(0,0,0,0) 60%); }
+  #clue h3 { margin: 0 0 6px; font-size: 26px; font-weight: 400; }
+  #clue .where { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: #7a6a4c; margin-bottom: 16px; }
+  #clue .body { font-size: 18px; line-height: 1.6; white-space: pre-line; }
+  #clue .body + .body { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #b5a67f; }
+  #clue .added { margin-top: 18px; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: #8b3a26; }
+  #clue .close { margin-top: 18px; font-size: 12px; color: #8a7a5a; letter-spacing: .2em; text-transform: uppercase; }
+
+  /* notebook */
+  #notebook { align-items: center; justify-content: center; background: rgba(0,0,0,.6); z-index: 11; }
+  #notebook .book { width: min(1180px, 94vw); height: min(760px, 90vh); background: var(--paper); color: var(--paperInk); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.7); border-radius: 3px; position: relative;
+    background-image: repeating-linear-gradient(0deg, rgba(60,90,140,.09) 0 1px, transparent 1px 30px), radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.3), rgba(0,0,0,0) 60%); }
+  .tabs { display: flex; gap: 6px; padding: 18px 28px 0; border-bottom: 1px solid #b9a982; }
+  .tabs button { background: none; border: none; font-size: 18px; padding: 8px 14px; color: #6e5f43; border-bottom: 2px solid transparent; }
+  .tabs button.on { color: var(--paperInk); border-bottom-color: #8b3a26; }
+  .tabs .x { margin-left: auto; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+  .page { flex: 1; overflow: auto; padding: 18px 28px 26px; }
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .scard { border: 1px solid #c4b48c; background: rgba(255,255,255,.28); padding: 12px 14px; position: relative; }
+  .scard h4 { margin: 0; font-size: 19px; font-weight: 600; }
+  .scard .role { font-style: italic; color: #6e5f43; font-size: 14px; margin-bottom: 8px; }
+  .scard .row { font-size: 14px; line-height: 1.5; display: grid; grid-template-columns: 96px 1fr; gap: 6px; padding: 2px 0; border-top: 1px dotted #cdbd95; }
+  .scard .row b { font-weight: 600; color: #5a4b30; }
+  .scard .row .unk { color: #9a8a6a; font-style: italic; }
+  .scard.cleared { opacity: .55; }
+  .scard.cleared h4 { text-decoration: line-through; }
+  .scard .clr { position: absolute; top: 10px; right: 10px; font-size: 12px; background: none; border: 1px solid #b0a07a; color: #6e5f43; padding: 2px 8px; border-radius: 2px; }
+  .scard .stmt { font-size: 13.5px; color: #3b3020; margin-top: 6px; line-height: 1.45; }
+  .scard .stmt i { color: #6e5f43; }
+  .ev { border-bottom: 1px dotted #c4b48c; padding: 10px 0; }
+  .ev h5 { margin: 0 0 4px; font-size: 17px; }
+  .ev .w { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8a7a5a; }
+  .ev p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; white-space: pre-line; }
+  .goals li { font-size: 17px; margin: 8px 0; list-style: none; }
+  .goals li::before { content: '☐ '; color: #8b3a26; }
+  .goals li.done::before { content: '☑ '; }
+  .goals li.done { color: #7a6c50; }
+  .empty { color: #8a7a5a; font-style: italic; }
+
+  /* confirm + ending + pause */
+  .modal { align-items: center; justify-content: center; background: rgba(0,0,0,.7); z-index: 20; }
+  .modal .panel { width: min(520px, 90vw); text-align: center; }
+  .modal h2 { font-weight: 400; font-size: 34px; margin: 0 0 10px; }
+  .modal p { color: #cfc5b1; font-size: 18px; line-height: 1.6; }
+  .modal .btns { display: flex; gap: 14px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+  .modal .btns button, #pause button { background: rgba(20,16,10,.7); border: 1px solid #6b5c3e; color: var(--ink); padding: 11px 26px; font-size: 16px; letter-spacing: .08em; border-radius: 3px; }
+  .modal .btns button:hover, #pause button:hover { background: rgba(70,54,28,.8); border-color: var(--gold); }
+  .modal .btns .danger { border-color: #8b3a26; color: #f2c0b0; }
+  #ending { align-items: center; justify-content: center; background: rgba(0,0,0,.82); z-index: 21; }
+  #ending .panel { width: min(760px, 92vw); }
+  #ending h2 { font-size: 46px; font-weight: 400; margin: 0 0 8px; text-align: center; }
+  #ending .verdict { text-align: center; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 30px; }
+  #ending .story p { font-size: 19px; line-height: 1.7; color: #ddd3c0; margin: 0 0 10px; opacity: 0; transition: opacity 1.2s; }
+  #ending .story p.on { opacity: 1; }
+  #ending .stats { margin-top: 26px; text-align: center; color: var(--dim); font-size: 15px; letter-spacing: .08em; line-height: 1.9; }
+  #pause { align-items: center; justify-content: center; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 19; }
+  #pause .panel { width: 380px; text-align: center; }
+  #pause h2 { font-weight: 400; font-size: 34px; letter-spacing: .1em; margin: 0 0 22px; }
+  #pause button { display: block; width: 100%; margin: 8px 0; }
+  #pause label { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--dim); margin: 12px 0; letter-spacing: .05em; }
+  #pause input[type=range] { width: 170px; accent-color: var(--gold); }
+  #pause select { background: #15110b; color: var(--ink); border: 1px solid #5a4d33; font: inherit; font-size: 14px; padding: 3px 6px; }
+  #pause .keys { margin-top: 18px; font-size: 13px; color: #8d8370; line-height: 1.9; }
+  body.notrans *, body.notrans *::before { transition: none !important; animation: none !important; }
+  .menu .arrows { font-size: 13px; color: var(--gold); margin-left: 6px; }
+  .diffdesc { margin-top: 18px; max-width: 460px; font-size: 14px; line-height: 1.6; color: #a59b88; min-height: 3.2em; }
+  #pause .note { font-size: 12px; color: #8d8370; text-align: right; margin-top: -6px; }
+  #access { align-items: center; justify-content: center; background: rgba(0,0,0,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 22; }
+  #access .panel { width: 440px; max-height: 92vh; overflow: auto; text-align: left; }
+  #access h2 { font-weight: 400; font-size: 30px; letter-spacing: .1em; margin: 0 0 12px; text-align: center; }
+  #access .group { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 18px 0 2px; }
+  #access label { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #d6ccb8; margin: 10px 0; }
+  #access input[type=range] { width: 170px; accent-color: var(--gold); }
+  #access select { background: #15110b; color: var(--ink); border: 1px solid #5a4d33; font: inherit; font-size: 14px; padding: 3px 6px; }
+  #access input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--gold); }
+  #access button { display: block; width: 100%; margin-top: 20px; background: rgba(20,16,10,.7); border: 1px solid #6b5c3e; color: var(--ink); padding: 11px 26px; font-size: 16px; border-radius: 3px; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+  /* text size: scales every reading surface */
+  #dialogue .box, #clue .sheet, #prompt, #toast, #roomName, #clockHud, #hint, #ending .panel, .modal .panel { zoom: var(--ts, 1); }
+  #notebook .page { zoom: var(--ts, 1); }
+  /* high contrast: solid dark panels, white text, strong borders, no faint greys */
+  body.hc #dText, body.hc #dOpts button { color: #fff; }
+  body.hc #dialogue { background: linear-gradient(0deg, rgba(0,0,0,.95), rgba(0,0,0,.6) 55%, rgba(0,0,0,0) 75%); }
+  body.hc #dOpts button { background: #000; border: 2px solid #ffd27a; }
+  body.hc #dOpts button.asked { color: #cfcfcf; }
+  body.hc #prompt { background: #000; border: 2px solid #ffd27a; color: #fff; }
+  body.hc #clue .sheet, body.hc #notebook .book { background: #fffdf4; color: #000; }
+  body.hc .scard .row .unk, body.hc .scard .role, body.hc .ev .w { color: #333; }
+  body.hc .hud { text-shadow: 0 0 4px #000, 0 0 2px #000, 0 0 1px #000; }
+  body.hc #hint, body.hc #clockHud small, body.hc #roomName small { color: #e8e8e8; }
+  /* dyslexia-friendly: plain sans, more spacing, never italic */
+  body.dys, body.dys button, body.dys #dText, body.dys #clue .body, body.dys .scard, body.dys .ev p { font-family: -apple-system, "SF Pro Text", Verdana, Arial, sans-serif !important; letter-spacing: .03em; word-spacing: .12em; font-style: normal !important; }
+  body.dys #dText, body.dys #clue .body, body.dys .ev p { line-height: 1.75; }
+  #objective { top: 96px; left: 32px; max-width: 420px; font-size: 15px; line-height: 1.5; color: #e6dcc8; padding-left: 12px; border-left: 2px solid var(--gold); }
+  #objective small { display: block; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+  #objective.off { display: none; }
+  #hintCard { left: 50%; bottom: 22vh; transform: translateX(-50%); max-width: min(620px, 86vw); font-size: 17px; line-height: 1.55; color: #f3ead8; background: rgba(10,8,5,.82); border: 1px solid rgba(201,164,92,.55); border-radius: 4px; padding: 14px 20px; opacity: 0 !important; transition: opacity .4s !important; text-align: center; }
+  #hintCard.show { opacity: 1 !important; }
+  #hintCard small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); font-family: -apple-system, sans-serif; }
+  #objective, #hintCard { zoom: var(--ts, 1); }
+  body.hc #objective { color: #fff; border-left-color: #ffd27a; }
+  body.hc #hintCard { background: #000; border: 2px solid #ffd27a; color: #fff; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .8s; z-index: 25; }
+  #fade.on { opacity: 1; }
+  #flashW { position: fixed; inset: 0; background: #cfe0ff; opacity: 0; pointer-events: none; z-index: 4; mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="flashW"></div>
+
+<div id="load"><div class="bar"><div id="loadbar"></div></div><div id="loadtext">Blackwood Manor</div></div>
+
+<div id="title">
+  <h1>Blackwood Manor</h1>
+  <h2>a murder in seven suspects</h2>
+  <div class="menu">
+    <button id="mContinue">Continue the case</button>
+    <button id="mNew">New case</button>
+    <button id="mDiff">Difficulty: <span id="mDiffName"></span> <span class="arrows sans">◀ ▶</span></button>
+    <button id="mHow">How to investigate</button>
+    <button id="mSettings">Settings</button>
+  </div>
+  <div class="diffdesc sans" id="diffDesc"></div>
+  <div class="foot sans">every case is different &nbsp;·&nbsp; the killer changes each time</div>
+</div>
+
+<div id="intro" class="overlay"><div class="card"><div id="introText"></div><div class="cont sans" id="introCont">click to begin</div></div></div>
+
+<div class="hud" id="roomName"></div>
+<div class="hud" id="clockHud"></div>
+<div class="hud" id="objective"></div>
+<div class="hud" id="hintCard" role="status" aria-live="polite"></div>
+<div class="hud sans" id="prompt"></div>
+<div class="hud sans" id="hint"><kbd>WASD</kbd> walk &nbsp;<kbd>Shift</kbd> run &nbsp;<kbd>E</kbd> examine / talk &nbsp;<kbd>Tab</kbd> notebook &nbsp;<kbd>H</kbd> hint &nbsp;<kbd>P</kbd> pause &nbsp;·&nbsp; drag to look</div>
+<div class="hud sans" id="saved">SAVED</div>
+<div class="hud" id="toast" role="status" aria-live="polite"></div>
+
+<div id="dialogue" class="overlay"><div class="box">
+  <div id="dName"></div><div id="dText" role="status" aria-live="polite"></div><div id="dOpts"></div><div id="dSkip" class="sans"></div>
+</div></div>
+
+<div id="clue" class="overlay"><div class="sheet"><h3 id="cTitle"></h3><div class="where sans" id="cWhere"></div><div id="cBody" role="status" aria-live="polite"></div><div class="added sans" id="cAdded"></div><div class="close sans">click or press E to close</div></div></div>
+
+<div id="notebook" class="overlay"><div class="book">
+  <div class="tabs"><button data-t="suspects" class="on">Suspects</button><button data-t="evidence">Evidence</button><button data-t="case">The case</button><button class="x sans" id="nbClose">Close · Tab</button></div>
+  <div class="page" id="nbPage"></div>
+</div></div>
+
+<div id="confirm" class="overlay modal"><div class="panel">
+  <h2 id="cfTitle">Make the accusation?</h2><p id="cfText"></p>
+  <div class="btns"><button id="cfNo">Not yet</button><button id="cfYes" class="danger">Accuse</button></div>
+</div></div>
+
+<div id="howto" class="overlay modal"><div class="panel" style="text-align:left;width:min(640px,92vw)">
+  <h2 style="text-align:center">How to investigate</h2>
+  <p>Lord Blackwood has been murdered. Seven guests are trapped in the house with you. One of them did it.</p>
+  <p>Walk the house and press <kbd>E</kbd> to examine things. Faint glints mark places worth a look. Start with the body in the study.</p>
+  <p>Talk to every guest. Ask where they were at <b>10:40</b>, what they saw, whether they smoke. The innocent tell the truth. The killer lies.</p>
+  <p>Search the guests' rooms upstairs. Compare what people say with what you find. Everything goes in your notebook (<kbd>Tab</kbd>), where you can cross out people you've cleared.</p>
+  <p>When you are certain, talk to the killer and accuse them. On Easy you get three accusations and on Intermediate two; from Hard up you get one. On Master and Hardcore the police arrive at a set time, so be quick.</p>
+  <p>Accessibility options (larger text, high contrast, reading clues aloud, no lightning flashes and more) are under Settings.</p>
+  <div class="btns"><button id="howClose">Understood</button></div>
+</div></div>
+
+<div id="ending" class="overlay"><div class="panel">
+  <h2 id="enTitle"></h2><div class="verdict sans" id="enVerdict"></div>
+  <div class="story" id="enStory"></div>
+  <div class="stats sans" id="enStats"></div>
+  <div class="modal" style="display:block;background:none"><div class="btns"><button id="enNew">New case</button><button id="enTitleBtn">Title screen</button></div></div>
+</div></div>
+
+<div id="pause" class="overlay"><div class="panel">
+  <h2>PAUSED</h2>
+  <button id="pResume">Resume</button>
+  <button id="pNotebook">Notebook</button>
+  <label>Music <input id="vMusic" type="range" min="0" max="1" step="0.05"></label>
+  <label>Sound <input id="vSfx" type="range" min="0" max="1" step="0.05"></label>
+  <label>Spoken voices <input id="vVoice" type="checkbox"></label>
+  <label>Difficulty <select id="vDiff"><option value="easy">Easy</option><option value="intermediate">Intermediate</option><option value="hard">Hard</option><option value="master">Master</option><option value="hardcore">Hardcore</option></select></label>
+  <div class="note sans" id="diffNote"></div>
+  <label>Show objectives <input id="vObj" type="checkbox"></label>
+  <label>Quality <select id="vQ"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option><option value="3">Ultra</option></select></label>
+  <button id="pAccess">Accessibility</button>
+  <button id="pTitle">Save and quit to title</button>
+  <div class="keys sans">WASD walk · Shift run · Space jump · E examine / talk<br>Tab notebook · H hint · drag to look · scroll to zoom · P pause</div>
+</div></div>
+
+<div id="access" class="overlay"><div class="panel">
+  <h2>ACCESSIBILITY</h2>
+  <div class="group sans">Reading</div>
+  <label>Text size <select id="aText"><option value="1">Normal</option><option value="1.2">Large</option><option value="1.45">Extra large</option></select></label>
+  <label>High-contrast interface <input id="aContrast" type="checkbox"></label>
+  <label>Dyslexia-friendly font <input id="aDys" type="checkbox"></label>
+  <label>Read clues aloud <input id="aRead" type="checkbox"></label>
+  <label>Voice speed <input id="aRate" type="range" min="0.7" max="1.4" step="0.05"></label>
+  <div class="group sans">Seeing</div>
+  <label>Lightning flashes <input id="aFlash" type="checkbox"></label>
+  <label>Brightness <input id="aBright" type="range" min="0.7" max="1.8" step="0.05"></label>
+  <label>Film grain and vignette <input id="aGrain" type="checkbox"></label>
+  <label>Always show clue glints <input id="aGlint" type="checkbox"></label>
+  <div class="group sans">Controls</div>
+  <label>Look sensitivity <input id="aSens" type="range" min="0.3" max="2.5" step="0.05"></label>
+  <label>Invert vertical look <input id="aInvert" type="checkbox"></label>
+  <label>Shift toggles running <input id="aToggleRun" type="checkbox"></label>
+  <button id="aBack">Back</button>
+</div></div>
+
+<div id="fade"></div>
+
+<script>
+  // show start-up failures on the loading screen instead of hanging silently
+  window.addEventListener('error', e => { const t = document.getElementById('loadtext'); if (t && !document.body.classList.contains('ready')) t.textContent = 'Error: ' + (e.message || e) + ' ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || ''); });
+  window.addEventListener('unhandledrejection', e => { const t = document.getElementById('loadtext'); if (t && !document.body.classList.contains('ready')) t.textContent = 'Error: ' + (e.reason && (e.reason.message || e.reason)); });
+</script>
+<script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/": "./three/addons/" } }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

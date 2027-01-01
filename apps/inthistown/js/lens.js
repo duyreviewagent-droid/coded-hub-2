@@ -1,0 +1,38 @@
+// The camera lens: soft contact shadows, glow around bright things, background blur, film colours and a little grain.
+import * as THREE from 'three';
+const VS = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+const ZF = 'uniform sampler2D tz; uniform vec2 nf; float Z(vec2 p){ float d = texture2D(tz, p).r; return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); } float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }\n';
+const mk = (fragmentShader, u, o = {}) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader, uniforms: Object.fromEntries(Object.entries(u).map(([k, value]) => [k, { value }])), depthTest: false, depthWrite: false, toneMapped: false, ...o });
+export class Lens {
+  constructor(R, small) {
+    this.R = R; this.small = small; this.q = 1; this.sc = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.m.frustumCulled = false; this.sc.add(this.m); const V2 = () => new THREE.Vector2();
+    this.ao = mk(ZF + `varying vec2 v; uniform vec2 px, th; vec3 P(vec2 p){ float z = Z(p); return vec3((p * 2. - 1.) * th * z, -z); }
+      void main(){ vec2 v0 = (floor(v / px + .25) + .5) * px; vec3 p = P(v0); if (-p.z > 29.) { gl_FragColor = vec4(1.); return; } vec3 a = P(v0 + vec2(px.x,0.)) - p, b = p - P(v0 - vec2(px.x,0.)), c = P(v0 + vec2(0.,px.y)) - p, d = p - P(v0 - vec2(0.,px.y)); vec3 n = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(d.z) ? c : d));
+        float r = 1.5, R = min(r / (-p.z * th.y) * .5, .16), an = ign(gl_FragCoord.xy) * 6.283, o = 0.; for (int i = 0; i < 14; i++) { float f = (float(i) + .6) / 14.; an += 2.39996; vec2 q = v0 + vec2(cos(an), sin(an)) * R * f * vec2(th.y / th.x, 1.); if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) continue; vec3 e = P(q) - p; float l = dot(e, e); o += max(0., dot(e, n) - .02 + p.z * .0012) / (l + .06) * max(0., 1. - l / (r * r)); }
+        gl_FragColor = vec4(mix(clamp(1. - o * .17, 0., 1.), 1., smoothstep(18., 29., -p.z))); }`, { tz: null, nf: V2(), px: V2(), th: V2() });
+    this.blur = mk(ZF + 'varying vec2 v; uniform sampler2D t; uniform vec2 px; void main(){ float z = Z(v), s = 0., w = 0.; for (int x = -2; x < 2; x++) for (int y = -2; y < 2; y++) { vec2 q = v + (vec2(x, y) + .5) * px; float k = 1. / (.02 + abs(Z(q) - z) / z * 4.); s += texture2D(t, q).r * k; w += k; } gl_FragColor = vec4(s / w); }', { tz: null, nf: V2(), t: null, px: V2() });
+    this.down = mk('varying vec2 v; uniform sampler2D t; uniform vec2 px; uniform float cut; void main(){ vec3 c = vec3(0.); for (int x = -1; x < 2; x += 2) for (int y = -1; y < 2; y += 2) c += min(texture2D(t, v + vec2(x, y) * px).rgb, vec3(12.)); c += min(texture2D(t, v).rgb, vec3(12.)) * 2.; c /= 6.; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * (cut > 0. ? max(0., l - cut) / max(l, .001) : 1.), 1.); }', { t: null, px: V2(), cut: 0 });
+    this.up = mk('varying vec2 v; uniform sampler2D t; uniform vec2 px; void main(){ vec3 c = vec3(0.); for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) c += texture2D(t, v + vec2(x, y) * px).rgb * (x == 0 ? 2. : 1.) * (y == 0 ? 2. : 1.); gl_FragColor = vec4(c / 16., 1.); }', { t: null, px: V2() }, { blending: THREE.AdditiveBlending, transparent: true });
+    this.out = mk(ZF + `varying vec2 v; uniform sampler2D t, ta, tb; uniform vec2 px; uniform float focus, blur, useAo, glow, seed, old, vig, sat, gain; uniform vec3 tone;
+      float C(float z){ return clamp(abs(1. / focus - 1. / z) * focus * blur, 0., 1.); }
+      vec3 aces(vec3 c){ c *= .82; mat3 a = mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777), b = mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602); c = a * c; c = (c * (c + .0245786) - .000090537) / (c * (.983729 * c + .432951) + .238081); return clamp(b * c, 0., 1.); }
+      void main(){ vec3 c = texture2D(t, v).rgb; if (blur > 0.) { float z = Z(v), k = C(z), m = .011; vec3 s = min(c, vec3(8.)); float w = 1., an = ign(gl_FragCoord.xy) * 6.283; for (int i = 0; i < 34; i++) { an += 2.39996; float r = sqrt((float(i) + .5) / 34.); vec2 q = v + vec2(cos(an) * px.x / px.y, sin(an)) * r * m; q = 1. - abs(1. - abs(q)); float zz = Z(q), kk = C(zz); if (zz > z) kk = min(kk, k); float g = smoothstep(r - .12, r + .12, kk); s += min(texture2D(t, q).rgb, vec3(8.)) * g; w += g; } c = s / w; }
+        if (useAo > 0.) c *= mix(vec3(1.), mix(vec3(.10, .07, .09), vec3(1.), texture2D(ta, v).r), useAo); c += texture2D(tb, v).rgb * glow; c *= tone * gain; c = aces(c);
+        float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l), c, sat); if (old > 0.) { vec3 s = (l * 1.05 + .03) * vec3(1.08, .9, .66); float f = .94 + .06 * sin(seed * 91.); float sc = step(.9985, fract(sin(floor(v.x * 260.) * 12.9 + floor(seed * 9.) * 7.7) * 43758.5)); c = mix(c, s * f + sc * .22, old); }
+        vec2 e = (v - .5) * vec2(1., .9); c *= 1. - (vig + old * .4) * smoothstep(.12, .62, dot(e, e) * 1.6); float g = fract(sin(dot(gl_FragCoord.xy + seed * 61.7, vec2(12.9898, 78.233))) * 43758.5453) - .5; c += g * (.009 + old * .035);
+        gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.); }`, { tz: null, nf: V2(), t: null, ta: null, tb: null, px: V2(), focus: 20, blur: 0, useAo: 1, glow: .09, seed: 0, old: 0, vig: .3, sat: 1.06, gain: 1, tone: new THREE.Color(1, 1, 1) });
+  }
+  size(w, h) {
+    if (this.w === w && this.h === h) return; this.free(); this.w = w; this.h = h; const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }, T = (W, H, x = {}) => new THREE.WebGLRenderTarget(Math.max(1, W | 0), Math.max(1, H | 0), { ...o, ...x });
+    this.main = T(w, h, { depthBuffer: true, samples: this.small ? 2 : 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }); this.a1 = T(w / 2, h / 2, { type: THREE.UnsignedByteType }); this.a2 = T(w / 2, h / 2, { type: THREE.UnsignedByteType }); this.b = [4, 8, 16, 32, 64].map(k => T(w / k, h / k));
+  }
+  free() { for (const t of [this.main, this.a1, this.a2, ...(this.b || [])]) if (t) { t.depthTexture?.dispose(); t.dispose(); } }
+  pass(m, to, u) { for (const k in u) { const q = m.uniforms[k]; q.value?.isVector2 ? q.value.set(...u[k]) : q.value = u[k]; } this.m.material = m; this.R.setRenderTarget(to); this.R.render(this.sc, this.cam); }
+  // o: focus (distance), blur (0..), old (0..1), vig, sat, gain, tone, seed
+  render(S, cam, o) {
+    const R = this.R, A = this.main, z = A.depthTexture, nf = [cam.near, cam.far], ty = Math.tan(cam.fov * Math.PI / 360), th = [ty * cam.aspect, ty]; R.autoClear = true; R.setRenderTarget(A); R.render(S, cam); R.autoClear = false; const sh = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false;
+    if (this.q) { this.pass(this.ao, this.a1, { tz: z, nf, px: [1 / this.w, 1 / this.h], th }); this.pass(this.blur, this.a2, { tz: z, nf, t: this.a1.texture, px: [2 / this.w, 2 / this.h] }); }
+    let p = A; this.b.forEach((t, i) => { this.pass(this.down, t, { t: p.texture, px: [.75 / p.width, .75 / p.height], cut: i ? 0 : 1.05 }); p = t; }); for (let i = this.b.length - 1; i > 0; i--) this.pass(this.up, this.b[i - 1], { t: this.b[i].texture, px: [1 / this.b[i].width, 1 / this.b[i].height] });
+    this.pass(this.out, null, { tz: z, nf, t: A.texture, ta: this.a2.texture, tb: this.b[0].texture, px: [1 / this.w, 1 / this.h], useAo: this.q ? 1 : 0, ...o, blur: this.q ? o.blur : 0 }); R.shadowMap.autoUpdate = sh; R.autoClear = true;
+  }
+}
